@@ -3,6 +3,10 @@
  * so a missing or misspelled key breaks the type-check instead of the UI.
  */
 export const en = {
+  'library.sources': 'Lab platforms',
+  'library.visitSource': 'Visit platform',
+  'library.platformReports': 'View reports',
+  'library.platformCount': '{count} platforms',
   'library.eyebrow': 'Practice. Evidence. Progress.',
   'library.title': 'Security Library',
   'library.description':
@@ -63,22 +67,22 @@ export const en = {
   'nav.brandAria': 'Alisher Sodiqov — home',
 
   // ── Hero ──────────────────────────────────────────────────────────────
-  'hero.tagline': 'Frontend • Cybersecurity Learner',
-  'hero.titleLine1': 'Building Fast,',
-  'hero.titleAccent': 'Secure &',
-  'hero.titleLine3': 'Modern',
-  'hero.titleLine3Accent': 'Web Apps.',
+  'hero.tagline': 'Frontend • Web Security',
+  'hero.titleLine1': 'Engineering for',
+  'hero.titleAccent': 'performance',
+  'hero.titleLine3': 'and',
+  'hero.titleLine3Accent': 'security.',
   'hero.description':
-    'Frontend Engineer specializing in Next.js, React and TypeScript. Currently expanding into Cybersecurity through hands-on labs and Hack The Box.',
+    'I develop React and Next.js applications and assess web security through hands-on penetration testing.',
   'hero.viewProjects': 'View Projects',
   'hero.getInTouch': 'Get in Touch',
   'hero.stat1Label': 'Years Experience',
   'hero.stat2Label': 'Projects Built',
-  'hero.stat3Label': 'Learning',
-  'hero.badge1Title': 'Security-First UI',
-  'hero.badge1Subtitle': 'Frontend + Cybersecurity',
-  'hero.badge2Title': 'Hack The Box',
-  'hero.badge2Subtitle': 'Active Learner',
+  'hero.stat3Label': 'Machine reports',
+  'hero.badge1Title': 'Security by design',
+  'hero.badge1Subtitle': 'Frontend & Pentesting',
+  'hero.badge2Title': 'Security Library',
+  'hero.badge2Subtitle': '6 platforms',
   'hero.scroll': 'scroll',
 
   // ── About ─────────────────────────────────────────────────────────────

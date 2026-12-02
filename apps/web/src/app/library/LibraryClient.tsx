@@ -5,7 +5,13 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { useI18n } from '@/lib/i18n/I18nProvider';
-import { library, currentResume, htbProfile, formatFileSize } from '@/features/library/library';
+import {
+  library,
+  currentResume,
+  htbProfile,
+  formatFileSize,
+  labPlatforms,
+} from '@/features/library/library';
 
 export default function LibraryClient() {
   const { t } = useI18n();
@@ -75,6 +81,60 @@ export default function LibraryClient() {
             Hack The Box ↗
           </a>
         </div>
+        {kind === 'reports' && (
+          <section aria-labelledby="lab-platforms" className="mt-12">
+            <h2 id="lab-platforms" className="mb-5 text-lg font-semibold">
+              {t('library.sources')}
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {labPlatforms.map((platform) => {
+                const count = documents.filter(
+                  (document) => document.category === platform.category,
+                ).length;
+                return (
+                  <div
+                    key={platform.category}
+                    className={`flex min-w-0 items-center gap-3 rounded-xl border p-4 transition-colors ${activeCategory === platform.category ? 'border-accent/50 bg-accent/5' : 'border-border bg-surface/30'}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/5 font-mono text-xs text-accent"
+                    >
+                      {platform.code}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery('');
+                        updateFilters(
+                          'reports',
+                          activeCategory === platform.category ? '' : platform.category,
+                        );
+                      }}
+                      aria-pressed={activeCategory === platform.category}
+                      aria-label={`${platform.name} — ${t('library.platformReports')}`}
+                      className="min-w-0 flex-1 text-left hover:text-accent"
+                    >
+                      <span className="block text-sm font-medium">{platform.name}</span>
+                      <span className="mt-1 block font-mono text-xs text-text-secondary">
+                        {t('library.results', { count })}
+                      </span>
+                    </button>
+                    <a
+                      href={platform.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${platform.name} — ${t('library.visitSource')}`}
+                      className="rounded-lg border border-border px-3 py-2 text-accent transition-colors hover:border-accent/50 hover:bg-accent/10"
+                    >
+                      ↗
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
         <div
           className="mb-6 mt-14 flex flex-wrap gap-3"
           role="group"
@@ -129,42 +189,60 @@ export default function LibraryClient() {
           {t('library.results', { count: visible.length })}
         </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((document) => (
-            <article
-              key={document.id}
-              className="flex min-w-0 flex-col rounded-xl border border-border bg-surface/30 p-6 transition-colors hover:border-accent/40"
-            >
-              <div className="mb-7 flex items-center justify-between gap-3 font-mono text-xs">
-                <span className="break-words text-accent">{document.category}</span>
-                <span className="shrink-0 text-text-dim">PDF</span>
-              </div>
-              <h2 className="mb-3 break-words text-lg font-semibold leading-snug">
-                {document.title}
-              </h2>
-              <p className="mb-6 font-mono text-xs text-text-secondary">
-                {formatFileSize(document.bytes)}
-              </p>
-              <div className="mt-auto flex flex-wrap gap-3 border-t border-border pt-4">
-                <a
-                  href={document.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t('library.view')}: ${document.title}`}
-                  className="rounded border border-border px-3 py-2 text-sm text-accent hover:bg-accent/10"
-                >
-                  {t('library.view')} ↗
-                </a>
-                <a
-                  href={document.url}
-                  download
-                  aria-label={`${t('library.download')}: ${document.title}`}
-                  className="rounded px-3 py-2 text-sm text-text-secondary hover:text-accent"
-                >
-                  ↓ {t('library.download')}
-                </a>
-              </div>
-            </article>
-          ))}
+          {visible.map((document) => {
+            const source =
+              kind === 'reports'
+                ? labPlatforms.find((platform) => platform.category === document.category)
+                : undefined;
+            return (
+              <article
+                key={document.id}
+                className="flex min-w-0 flex-col rounded-xl border border-border bg-surface/30 p-6 transition-colors hover:border-accent/40"
+              >
+                <div className="mb-7 flex items-center justify-between gap-3 font-mono text-xs">
+                  {source ? (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-words text-accent hover:underline"
+                      aria-label={`${document.category} — ${t('library.visitSource')}`}
+                    >
+                      {document.category} ↗
+                    </a>
+                  ) : (
+                    <span className="break-words text-accent">{document.category}</span>
+                  )}
+                  <span className="shrink-0 text-text-dim">PDF</span>
+                </div>
+                <h2 className="mb-3 break-words text-lg font-semibold leading-snug">
+                  {document.title}
+                </h2>
+                <p className="mb-6 font-mono text-xs text-text-secondary">
+                  {formatFileSize(document.bytes)}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-3 border-t border-border pt-4">
+                  <a
+                    href={document.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t('library.view')}: ${document.title}`}
+                    className="rounded border border-border px-3 py-2 text-sm text-accent hover:bg-accent/10"
+                  >
+                    {t('library.view')} ↗
+                  </a>
+                  <a
+                    href={document.url}
+                    download
+                    aria-label={`${t('library.download')}: ${document.title}`}
+                    className="rounded px-3 py-2 text-sm text-text-secondary hover:text-accent"
+                  >
+                    ↓ {t('library.download')}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
         </div>
         {visible.length === 0 && (
           <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
@@ -181,7 +259,6 @@ export default function LibraryClient() {
             </button>
           </div>
         )}
-        <p className="mt-12 max-w-2xl text-xs leading-relaxed text-text-dim">{t('library.note')}</p>
       </main>
     </div>
   );

@@ -5,6 +5,10 @@ import type { Dictionary } from './en';
  * Tutuq belgisi (ʼ) soʻz oʻrtasida ishlatiladi: sanʼat, maʼlumot.
  */
 export const uz: Dictionary = {
+  'library.sources': 'Laboratoriya platformalari',
+  'library.visitSource': 'Platformaga o‘tish',
+  'library.platformReports': 'Hisobotlarni ko‘rish',
+  'library.platformCount': '{count} platforma',
   'library.eyebrow': 'Amaliyot. Natija. Rivojlanish.',
   'library.title': 'Xavfsizlik kutubxonasi',
   'library.description':
@@ -67,22 +71,22 @@ export const uz: Dictionary = {
   'nav.mobileAria': 'Mobil navigatsiya',
   'nav.brandAria': 'Alisher Sodiqov — bosh sahifa',
 
-  'hero.tagline': 'Frontend • Kiberxavfsizlik oʻrganuvchisi',
-  'hero.titleLine1': 'Tez,',
-  'hero.titleAccent': 'Xavfsiz va',
-  'hero.titleLine3': 'Zamonaviy',
-  'hero.titleLine3Accent': 'Web ilovalar.',
+  'hero.tagline': 'Frontend • Veb-xavfsizlik',
+  'hero.titleLine1': 'Veb-ilovalar:',
+  'hero.titleAccent': 'tezkorlik',
+  'hero.titleLine3': 'va',
+  'hero.titleLine3Accent': 'xavfsizlik.',
   'hero.description':
-    'Next.js, React va TypeScript boʻyicha ixtisoslashgan frontend muhandisi. Hozirda amaliy laboratoriyalar va Hack The Box orqali kiberxavfsizlikni oʻrganmoqdaman.',
+    'React va Next.js asosida veb-ilovalar yarataman, penetration testing orqali ularning xavfsizligini tahlil qilaman.',
   'hero.viewProjects': 'Loyihalarni koʻrish',
   'hero.getInTouch': 'Bogʻlanish',
   'hero.stat1Label': 'Yillik tajriba',
   'hero.stat2Label': 'Yaratilgan loyihalar',
-  'hero.stat3Label': 'Oʻrganish',
-  'hero.badge1Title': 'Xavfsizlikka asoslangan UI',
-  'hero.badge1Subtitle': 'Frontend + kiberxavfsizlik',
-  'hero.badge2Title': 'Hack The Box',
-  'hero.badge2Subtitle': 'Faol oʻquvchi',
+  'hero.stat3Label': 'Machine hisobotlari',
+  'hero.badge1Title': 'Xavfsizlikka e’tibor',
+  'hero.badge1Subtitle': 'Frontend & Pentesting',
+  'hero.badge2Title': 'Xavfsizlik kutubxonasi',
+  'hero.badge2Subtitle': '6 platforma',
   'hero.scroll': 'surish',
 
   'about.label': 'Men haqimda',

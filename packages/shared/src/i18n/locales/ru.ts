@@ -2,6 +2,10 @@ import type { Dictionary } from './en';
 
 /** Русский. */
 export const ru: Dictionary = {
+  'library.sources': 'Лабораторные платформы',
+  'library.visitSource': 'Открыть платформу',
+  'library.platformReports': 'Смотреть отчёты',
+  'library.platformCount': '{count} платформ',
   'library.eyebrow': 'Практика. Результат. Развитие.',
   'library.title': 'Библиотека безопасности',
   'library.description':
@@ -64,22 +68,22 @@ export const ru: Dictionary = {
   'nav.mobileAria': 'Мобильная навигация',
   'nav.brandAria': 'Алишер Содиков — главная',
 
-  'hero.tagline': 'Frontend • Изучаю кибербезопасность',
-  'hero.titleLine1': 'Быстрые,',
-  'hero.titleAccent': 'безопасные и',
-  'hero.titleLine3': 'современные',
-  'hero.titleLine3Accent': 'веб-приложения.',
+  'hero.tagline': 'Frontend • Веб-безопасность',
+  'hero.titleLine1': 'Веб-приложения:',
+  'hero.titleAccent': 'скорость',
+  'hero.titleLine3': 'и',
+  'hero.titleLine3Accent': 'безопасность.',
   'hero.description':
-    'Frontend-инженер, специализируюсь на Next.js, React и TypeScript. Сейчас изучаю кибербезопасность на практических лабораториях и Hack The Box.',
+    'Разрабатываю приложения на React и Next.js и анализирую веб-безопасность с помощью практического пентестинга.',
   'hero.viewProjects': 'Смотреть проекты',
   'hero.getInTouch': 'Связаться',
   'hero.stat1Label': 'Лет опыта',
   'hero.stat2Label': 'Проектов создано',
-  'hero.stat3Label': 'Обучение',
-  'hero.badge1Title': 'UI с приоритетом безопасности',
-  'hero.badge1Subtitle': 'Frontend + кибербезопасность',
-  'hero.badge2Title': 'Hack The Box',
-  'hero.badge2Subtitle': 'Активно учусь',
+  'hero.stat3Label': 'Отчёты о машинах',
+  'hero.badge1Title': 'Безопасность в основе',
+  'hero.badge1Subtitle': 'Frontend & Pentesting',
+  'hero.badge2Title': 'Библиотека безопасности',
+  'hero.badge2Subtitle': '6 платформ',
   'hero.scroll': 'прокрутка',
 
   'about.label': 'Обо мне',

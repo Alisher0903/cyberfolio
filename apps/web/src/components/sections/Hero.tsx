@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { usePortfolioData } from '@/features/portfolio/PortfolioDataProvider';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import Link from 'next/link';
-import { currentResume, htbProfile } from '@/features/library/library';
+import { currentResume, htbProfile, reportCount, platformCount } from '@/features/library/library';
 
 export default function Hero() {
   const { t } = useI18n();
@@ -323,7 +323,7 @@ export default function Hero() {
             </div>
 
             {/* Stats */}
-            <div className="mt-12 flex items-center gap-8">
+            <div className="mt-12 grid max-w-lg grid-cols-3 gap-4">
               {[
                 {
                   val: setting('stat1Value', '2+'),
@@ -334,8 +334,8 @@ export default function Hero() {
                   label: setting('stat2Label', t('hero.stat2Label')),
                 },
                 {
-                  val: setting('stat3Value', 'HTB'),
-                  label: setting('stat3Label', t('hero.stat3Label')),
+                  val: String(reportCount),
+                  label: t('hero.stat3Label'),
                 },
               ].map((s) => (
                 <div key={s.label}>
@@ -438,8 +438,9 @@ export default function Hero() {
               </div>
             </div>
 
-            <div
-              className="absolute -top-5 -right-5 px-4 py-3 rounded-xl border float"
+            <Link
+              href="/library"
+              className="absolute -top-5 right-0 max-w-[80%] px-4 py-3 rounded-xl border float transition-colors hover:border-accent lg:-right-5"
               style={{
                 backgroundColor: '#0A1219',
                 borderColor: 'rgba(255,184,0,0.2)',
@@ -447,12 +448,12 @@ export default function Hero() {
               }}
             >
               <div className="font-mono text-xs font-medium" style={{ color: '#FFB800' }}>
-                ◈ {setting('badge2Title', t('hero.badge2Title'))}
+                ◈ {t('hero.badge2Title')}
               </div>
               <div className="font-mono text-xs" style={{ color: '#3A5568' }}>
-                {setting('badge2Subtitle', t('hero.badge2Subtitle'))}
+                {t('library.platformCount', { count: platformCount })} ↗
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

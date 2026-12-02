@@ -2,6 +2,10 @@ import type { Dictionary } from './en';
 
 /** Ўзбекча (кирилл). Тутқи белгиси (ъ) сўз ўртасида: маълумот, эълон. */
 export const uzCyrl: Dictionary = {
+  'library.sources': 'Лаборатория платформалари',
+  'library.visitSource': 'Платформага ўтиш',
+  'library.platformReports': 'Ҳисоботларни кўриш',
+  'library.platformCount': '{count} платформа',
   'library.eyebrow': 'Амалиёт. Натижа. Ривожланиш.',
   'library.title': 'Хавфсизлик кутубхонаси',
   'library.description':
@@ -64,22 +68,22 @@ export const uzCyrl: Dictionary = {
   'nav.mobileAria': 'Мобил навигация',
   'nav.brandAria': 'Алишер Содиқов — бош саҳифа',
 
-  'hero.tagline': 'Frontend • Киберхавфсизлик ўрганувчиси',
-  'hero.titleLine1': 'Тез,',
-  'hero.titleAccent': 'Хавфсиз ва',
-  'hero.titleLine3': 'Замонавий',
-  'hero.titleLine3Accent': 'веб иловалар.',
+  'hero.tagline': 'Frontend • Веб-хавфсизлик',
+  'hero.titleLine1': 'Веб-иловалар:',
+  'hero.titleAccent': 'тезкорлик',
+  'hero.titleLine3': 'ва',
+  'hero.titleLine3Accent': 'хавфсизлик.',
   'hero.description':
-    'Next.js, React ва TypeScript бўйича ихтисослашган frontend муҳандиси. Ҳозирда амалий лабораториялар ва Hack The Box орқали киберхавфсизликни ўрганмоқдаман.',
+    'React ва Next.js асосида веб-иловалар яратаман, penetration testing орқали уларнинг хавфсизлигини таҳлил қиламан.',
   'hero.viewProjects': 'Лойиҳаларни кўриш',
   'hero.getInTouch': 'Боғланиш',
   'hero.stat1Label': 'Йиллик тажриба',
   'hero.stat2Label': 'Яратилган лойиҳалар',
-  'hero.stat3Label': 'Ўрганиш',
-  'hero.badge1Title': 'Хавфсизликка асосланган UI',
-  'hero.badge1Subtitle': 'Frontend + киберхавфсизлик',
-  'hero.badge2Title': 'Hack The Box',
-  'hero.badge2Subtitle': 'Фаол ўқувчи',
+  'hero.stat3Label': 'Machine ҳисоботлари',
+  'hero.badge1Title': 'Хавфсизликка эътибор',
+  'hero.badge1Subtitle': 'Frontend & Pentesting',
+  'hero.badge2Title': 'Хавфсизлик кутубхонаси',
+  'hero.badge2Subtitle': '6 платформа',
   'hero.scroll': 'суриш',
 
   'about.label': 'Мен ҳақимда',
