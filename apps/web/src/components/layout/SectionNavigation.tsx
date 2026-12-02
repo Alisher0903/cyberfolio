@@ -20,6 +20,7 @@ interface SectionIntent {
   restore?: boolean;
 }
 const STORAGE_KEY = 'portfolio:home-position:v1';
+let lastHistorySave = 0;
 
 function readPosition(preferHistory = false): HomePosition | null {
   try {
@@ -47,7 +48,7 @@ function readPosition(preferHistory = false): HomePosition | null {
   }
 }
 
-function capturePosition() {
+function capturePosition(forceHistory = false) {
   let section: HomeSection = 'hero';
   for (const id of HOME_SECTIONS) {
     const element = document.getElementById(id);
@@ -62,11 +63,16 @@ function capturePosition() {
   }
   try {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(position));
-    window.history.replaceState(
-      { ...window.history.state, portfolioHomePosition: position },
-      '',
-      window.location.pathname + window.location.search,
-    );
+    // Avoid writing browser history on every animation frame during a long scroll.
+    const now = window.performance.now();
+    if (forceHistory || now - lastHistorySave >= 500) {
+      window.history.replaceState(
+        { ...window.history.state, portfolioHomePosition: position },
+        '',
+        window.location.pathname + window.location.search,
+      );
+      lastHistorySave = now;
+    }
   } catch {
     /* Storage is optional. */
   }
@@ -132,7 +138,7 @@ export default function SectionNavigation() {
         return;
       }
       if (route.current === '/' && target.pathname !== '/') {
-        if (!restoring.current) capturePosition();
+        if (!restoring.current) capturePosition(true);
         leaving.current = true;
       }
     };
@@ -252,7 +258,7 @@ export default function SectionNavigation() {
         return;
       }
       restoring.current = false;
-      capturePosition();
+      capturePosition(true);
     };
     frame = requestAnimationFrame(tick);
     window.addEventListener('wheel', interrupt, { passive: true });
