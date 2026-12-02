@@ -3,6 +3,31 @@
  * so a missing or misspelled key breaks the type-check instead of the UI.
  */
 export const en = {
+  'library.eyebrow': 'Practice. Evidence. Progress.',
+  'library.title': 'Security Library',
+  'library.description':
+    'Hands-on security work, documented machine reports and certifications — collected in one place.',
+  'library.reports': 'Machine reports',
+  'library.certificates': 'Certifications',
+  'library.reportsDescription':
+    'Completed lab assessments and walkthroughs, organised by platform. Read the original PDF reports.',
+  'library.certificatesDescription':
+    'Training milestones and professional credentials. Open or download the original certificates.',
+  'library.explore': 'Explore the collection',
+  'library.downloadResume': 'Download my resume',
+  'library.back': 'Back to portfolio',
+  'library.documentType': 'Document type',
+  'library.search': 'Search',
+  'library.searchPlaceholder': 'Search by title or platform…',
+  'library.category': 'Platform / issuer',
+  'library.allCategories': 'All categories',
+  'library.results': 'Documents: {count}',
+  'library.view': 'Open PDF',
+  'library.download': 'Download',
+  'library.noResults': 'No documents match these filters.',
+  'library.reset': 'Clear filters',
+  'library.note':
+    'Reports document authorised training environments. Document language and content are preserved in the original PDFs.',
   'resume.metaDescription':
     'Build a professional resume with live preview and PDF export directly in your browser.',
   // ── Global ────────────────────────────────────────────────────────────

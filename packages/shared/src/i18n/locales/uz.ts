@@ -5,6 +5,31 @@ import type { Dictionary } from './en';
  * Tutuq belgisi (ʼ) soʻz oʻrtasida ishlatiladi: sanʼat, maʼlumot.
  */
 export const uz: Dictionary = {
+  'library.eyebrow': 'Amaliyot. Natija. Rivojlanish.',
+  'library.title': 'Xavfsizlik kutubxonasi',
+  'library.description':
+    'Amaliy xavfsizlik ishlari, machine hisobotlari va sertifikatlar — barchasi bir joyda.',
+  'library.reports': 'Machine hisobotlari',
+  'library.certificates': 'Sertifikatlar',
+  'library.reportsDescription':
+    'Platformalar bo‘yicha saralangan, yakunlangan laboratoriya ishlari va ularning asl PDF hisobotlari.',
+  'library.certificatesDescription':
+    'Ta’lim va kasbiy yutuqlarni tasdiqlovchi sertifikatlar. Asl hujjatni oching yoki yuklab oling.',
+  'library.explore': 'To‘plamni ko‘rish',
+  'library.downloadResume': 'Rezyumemni yuklab olish',
+  'library.back': 'Portfolioga qaytish',
+  'library.documentType': 'Hujjat turi',
+  'library.search': 'Qidirish',
+  'library.searchPlaceholder': 'Nomi yoki platforma bo‘yicha qidiring…',
+  'library.category': 'Platforma / tashkilot',
+  'library.allCategories': 'Barcha kategoriyalar',
+  'library.results': 'Hujjatlar: {count}',
+  'library.view': 'PDFni ochish',
+  'library.download': 'Yuklab olish',
+  'library.noResults': 'Bu filtrlarga mos hujjatlar topilmadi.',
+  'library.reset': 'Filtrlarni tozalash',
+  'library.note':
+    'Hisobotlar ruxsat berilgan o‘quv muhitlarida bajarilgan ishlarni yoritadi. PDF hujjatlarning asl tili va mazmuni saqlangan.',
   'resume.cloud.notFound': 'Bu tiklash kaliti uchun rezyume topilmadi.',
   'resume.cloud.keyInUse':
     'Bu kalit band. Boshqa kalit tanlang yoki saqlangan rezyumeni avval yuklang.',

@@ -2,6 +2,31 @@ import type { Dictionary } from './en';
 
 /** Ўзбекча (кирилл). Тутқи белгиси (ъ) сўз ўртасида: маълумот, эълон. */
 export const uzCyrl: Dictionary = {
+  'library.eyebrow': 'Амалиёт. Натижа. Ривожланиш.',
+  'library.title': 'Хавфсизлик кутубхонаси',
+  'library.description':
+    'Амалий хавфсизлик ишлари, machine ҳисоботлари ва сертификатлар — барчаси бир жойда.',
+  'library.reports': 'Machine ҳисоботлари',
+  'library.certificates': 'Сертификатлар',
+  'library.reportsDescription':
+    'Платформалар бўйича сараланган, якунланган лаборатория ишлари ва уларнинг асл PDF ҳисоботлари.',
+  'library.certificatesDescription':
+    'Таълим ва касбий ютуқларни тасдиқловчи сертификатлар. Асл ҳужжатни очинг ёки юклаб олинг.',
+  'library.explore': 'Тўпламни кўриш',
+  'library.downloadResume': 'Резюмемни юклаб олиш',
+  'library.back': 'Портфолиога қайтиш',
+  'library.documentType': 'Ҳужжат тури',
+  'library.search': 'Қидириш',
+  'library.searchPlaceholder': 'Номи ёки платформа бўйича қидиринг…',
+  'library.category': 'Платформа / ташкилот',
+  'library.allCategories': 'Барча категориялар',
+  'library.results': 'Ҳужжатлар: {count}',
+  'library.view': 'PDFни очиш',
+  'library.download': 'Юклаб олиш',
+  'library.noResults': 'Бу фильтрларга мос ҳужжатлар топилмади.',
+  'library.reset': 'Фильтрларни тозалаш',
+  'library.note':
+    'Ҳисоботлар рухсат берилган ўқув муҳитларида бажарилган ишларни ёритади. PDF ҳужжатларнинг асл тили ва мазмуни сақланган.',
   'resume.cloud.notFound': 'Бу тиклаш калити учун резюме топилмади.',
   'resume.cloud.keyInUse':
     'Бу калит банд. Бошқа калит танланг ёки сақланган резюмени аввал юкланг.',

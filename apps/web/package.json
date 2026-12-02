@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
+    "dev": "node scripts/build-library.mjs && next dev --port 3000",
+    "build": "node scripts/build-library.mjs && next build",
+    "library:index": "node scripts/build-library.mjs",
     "start": "next start --port 3000",
     "lint": "eslint src --ext .js,.jsx,.ts,.tsx --max-warnings 0",
     "type-check": "tsc --noEmit",
-    "test": "node -e \"console.log('web: no tests yet')\""
+    "test": "node scripts/build-library.test.mjs"
   },
   "dependencies": {
     "@alisherdev/shared": "workspace:*",

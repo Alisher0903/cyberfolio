@@ -2,6 +2,31 @@ import type { Dictionary } from './en';
 
 /** Русский. */
 export const ru: Dictionary = {
+  'library.eyebrow': 'Практика. Результат. Развитие.',
+  'library.title': 'Библиотека безопасности',
+  'library.description':
+    'Практические работы по безопасности, отчёты о машинах и сертификаты — в одном месте.',
+  'library.reports': 'Отчёты о машинах',
+  'library.certificates': 'Сертификаты',
+  'library.reportsDescription':
+    'Завершённые лабораторные работы по платформам. Оригинальные отчёты доступны в PDF.',
+  'library.certificatesDescription':
+    'Достижения в обучении и профессиональные сертификаты. Откройте или скачайте оригиналы.',
+  'library.explore': 'Посмотреть коллекцию',
+  'library.downloadResume': 'Скачать моё резюме',
+  'library.back': 'Вернуться к портфолио',
+  'library.documentType': 'Тип документа',
+  'library.search': 'Поиск',
+  'library.searchPlaceholder': 'Название или платформа…',
+  'library.category': 'Платформа / организация',
+  'library.allCategories': 'Все категории',
+  'library.results': 'Документы: {count}',
+  'library.view': 'Открыть PDF',
+  'library.download': 'Скачать',
+  'library.noResults': 'По выбранным фильтрам ничего не найдено.',
+  'library.reset': 'Сбросить фильтры',
+  'library.note':
+    'Отчёты описывают работы в разрешённых учебных средах. Язык и содержимое оригинальных PDF сохранены.',
   'resume.cloud.notFound': 'Резюме с таким ключом восстановления не найдено.',
   'resume.cloud.keyInUse':
     'Этот ключ уже занят. Выберите другой или сначала загрузите сохранённое резюме.',

@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { usePortfolioData } from '@/features/portfolio/PortfolioDataProvider';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import Link from 'next/link';
+import { currentResume, htbProfile } from '@/features/library/library';
 
 export default function Hero() {
   const { t } = useI18n();
@@ -295,6 +297,29 @@ export default function Hero() {
               >
                 {t('hero.getInTouch')}
               </button>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-text-secondary">
+              {currentResume && (
+                <a
+                  href={currentResume.url}
+                  download
+                  className="py-2 transition-colors hover:text-accent"
+                >
+                  ↓ {t('library.downloadResume')}
+                </a>
+              )}
+              <Link href="/library" className="py-2 transition-colors hover:text-accent">
+                {t('library.title')} ↗
+              </Link>
+              <a
+                href={htbProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 transition-colors hover:text-accent"
+              >
+                Hack The Box ↗
+              </a>
             </div>
 
             {/* Stats */}

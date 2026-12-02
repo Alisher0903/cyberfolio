@@ -25,5 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     ...projectPages,
+    { url: `${siteConfig.url}/library`, changeFrequency: 'monthly', priority: 0.8 },
   ];
 }
