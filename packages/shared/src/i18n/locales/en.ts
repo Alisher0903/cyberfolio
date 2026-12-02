@@ -67,13 +67,13 @@ export const en = {
   'nav.brandAria': 'Alisher Sodiqov — home',
 
   // ── Hero ──────────────────────────────────────────────────────────────
-  'hero.tagline': 'Frontend • Web Security',
-  'hero.titleLine1': 'Engineering for',
-  'hero.titleAccent': 'performance',
-  'hero.titleLine3': 'and',
-  'hero.titleLine3Accent': 'security.',
+  'hero.tagline': 'Frontend Engineer • Junior Penetration Tester',
+  'hero.titleLine1': 'Building Fast,',
+  'hero.titleAccent': 'Secure &',
+  'hero.titleLine3': 'Modern',
+  'hero.titleLine3Accent': 'Web Apps.',
   'hero.description':
-    'I develop React and Next.js applications and assess web security through hands-on penetration testing.',
+    'Frontend Engineer and Junior Penetration Tester, combining React and Next.js development with practical testing of web, network and infrastructure security.',
   'hero.viewProjects': 'View Projects',
   'hero.getInTouch': 'Get in Touch',
   'hero.stat1Label': 'Years Experience',

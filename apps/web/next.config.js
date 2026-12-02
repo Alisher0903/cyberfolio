@@ -82,6 +82,22 @@ const nextConfig = {
   // Redirects
   async redirects() {
     return [
+      // Keep previously shared report links working after the filename cleanup.
+      ...[
+        ['OffSec/Offsec_Amaterasu.pdf', 'OffSec/Amaterasu.pdf'],
+        ['OffSec/Offsec_Blogger.pdf', 'OffSec/Blogger.pdf'],
+        ['OffSec/Offsec_ColdBoxEasy.pdf', 'OffSec/ColdBoxEasy.pdf'],
+        ['OffSec/Offsec_DriftingBlues6.pdf', 'OffSec/DriftingBlues6.pdf'],
+        ['OffSec/Offsec_Moneybox.pdf', 'OffSec/Moneybox.pdf'],
+        ['OffSec/Offsec_OnSystemShellDredd.pdf', 'OffSec/OnSystemShellDredd.pdf'],
+        ['OffSec/Offsec_SunsetNoontide.pdf', 'OffSec/SunsetNoontide.pdf'],
+        ['Vulnyx/Vulnyx_Eternal_Blue.pdf', 'Vulnyx/Eternal_Blue.pdf'],
+        ['Vulnyx/Vulnyx_Hosting.pdf', 'Vulnyx/Hosting.pdf'],
+      ].map(([oldPath, newPath]) => ({
+        source: `/library/reports/${oldPath}`,
+        destination: `/library/reports/${newPath}`,
+        permanent: true,
+      })),
       {
         source: '/github',
         destination: 'https://github.com/Alisher0903',

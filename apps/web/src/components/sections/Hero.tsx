@@ -207,7 +207,7 @@ export default function Hero() {
           <div>
             {/* Tag */}
             <div
-              className="hero-tag inline-flex items-center gap-2 mb-6 px-3 py-1.5 border rounded-full font-mono text-xs"
+              className="hero-tag inline-flex max-w-full items-center gap-2 mb-6 px-3 py-1.5 border rounded-full font-mono text-xs"
               style={{
                 borderColor: 'rgba(0,255,135,0.2)',
                 color: '#00FF87',
@@ -215,10 +215,12 @@ export default function Hero() {
               }}
             >
               <span
-                className="w-2 h-2 rounded-full animate-pulse"
+                className="w-2 h-2 shrink-0 rounded-full animate-pulse"
                 style={{ backgroundColor: '#00FF87' }}
               />
-              {setting('tagline', t('hero.tagline'))}
+              <span className="min-w-0 leading-relaxed">
+                {setting('tagline', t('hero.tagline'))}
+              </span>
             </div>
 
             {/* Headline */}
