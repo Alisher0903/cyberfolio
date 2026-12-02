@@ -98,7 +98,10 @@ const initialData: PortfolioData = {
   isRemote: false,
 };
 
-const PortfolioContext = createContext<PortfolioData>(initialData);
+const PortfolioContext = createContext<PortfolioData & { loading: boolean }>({
+  ...initialData,
+  loading: true,
+});
 
 /** Applies the locale overrides to the authored CMS content. */
 function localizeData(
@@ -130,6 +133,7 @@ function localizeData(
 export function PortfolioDataProvider({ children }: { children: React.ReactNode }) {
   const { locale } = useI18n();
   const [data, setData] = useState<PortfolioData>(initialData);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     try {
@@ -153,7 +157,10 @@ export function PortfolioDataProvider({ children }: { children: React.ReactNode 
   useEffect(() => {
     const controller = new AbortController();
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!apiUrl) return controller.abort();
+    if (!apiUrl) {
+      setLoading(false);
+      return controller.abort();
+    }
 
     fetch(`${apiUrl}/portfolio`, { signal: controller.signal, cache: 'no-store' })
       .then((response) => {
@@ -200,12 +207,18 @@ export function PortfolioDataProvider({ children }: { children: React.ReactNode 
       })
       .catch(() => {
         // Keep the last successfully fetched response; never replace it with unrelated demo data.
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => controller.abort();
   }, []);
 
-  const value = useMemo(() => localizeData(data, locale), [data, locale]);
+  const value = useMemo(
+    () => ({ ...localizeData(data, locale), loading }),
+    [data, locale, loading],
+  );
   return <PortfolioContext.Provider value={value}>{children}</PortfolioContext.Provider>;
 }
 

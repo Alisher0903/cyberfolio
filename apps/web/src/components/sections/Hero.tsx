@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { usePortfolioData } from '@/features/portfolio/PortfolioDataProvider';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import Link from 'next/link';
+import { navigateToSection } from '@/lib/section-navigation';
 import { currentResume, htbProfile, reportCount, platformCount } from '@/features/library/library';
 
 export default function Hero() {
@@ -266,8 +267,7 @@ export default function Hero() {
                   className="hero-btn group px-6 py-3 font-mono text-sm font-medium rounded transition-all duration-300 relative overflow-hidden"
                   style={{ backgroundColor: '#00FF87', color: '#050A0E' }}
                   onClick={() => {
-                    const el = document.querySelector('#projects');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    navigateToSection('projects');
                   }}
                 >
                   <span className="relative z-10 flex items-center gap-2">
@@ -293,8 +293,7 @@ export default function Hero() {
                   (e.currentTarget as HTMLButtonElement).style.backgroundColor = 'transparent';
                 }}
                 onClick={() => {
-                  const el = document.querySelector('#contact');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  navigateToSection('contact');
                 }}
               >
                 {t('hero.getInTouch')}

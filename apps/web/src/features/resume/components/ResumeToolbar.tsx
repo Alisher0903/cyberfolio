@@ -30,6 +30,9 @@ export function ResumeToolbar({
       <header className="z-50 flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-bg/95 px-3 py-2 backdrop-blur-xl sm:gap-4 sm:px-6 sm:py-3">
         <Link
           href="/"
+          scroll={false}
+          data-home-section="hero"
+          data-restore-home="true"
           aria-label={t('resume.backAria')}
           className="flex items-center gap-1 font-mono text-[10px] text-text-secondary sm:text-[11px]"
         >

@@ -2,6 +2,34 @@ import type { Dictionary } from './en';
 
 /** Русский. */
 export const ru: Dictionary = {
+  'nav.services': 'Услуги',
+  'services.heading': 'Разработка и безопасность',
+  'services.description':
+    'Услуги на основе опыта frontend-разработки, автоматизации и практического тестирования безопасности.',
+  'services.work': 'Посмотреть работы',
+  'services.scope':
+    'Тестирование проводится на junior-уровне, только с разрешения и в согласованных границах. Результат — подтверждённые находки и рекомендации по исправлению.',
+  'services.cta': 'Обсудить проект',
+  'services.frontend.title': 'Frontend-разработка',
+  'services.frontend.description':
+    'Адаптивные сайты и веб-приложения на React, Next.js и TypeScript — от интерфейсов до интеграции с API.',
+  'services.frontend.delivery':
+    'Доступные интерфейсы, поддерживаемые компоненты и внимание к производительности.',
+  'services.dashboards.title': 'Админ-панели и дашборды',
+  'services.dashboards.description':
+    'Интерфейсы для CRM, бронирования и внутренних процессов: роли, сложные формы, таблицы, календари и отчётность.',
+  'services.dashboards.delivery':
+    'Понятные рабочие процессы и удобная работа с большими объёмами данных.',
+  'services.automation.title': 'Автоматизация и инструменты',
+  'services.automation.description':
+    'Инструменты на Python и Bash, Telegram-боты и API-интеграции для сокращения рутины и связи существующих систем.',
+  'services.automation.delivery':
+    'Документированные процессы, структурированные результаты и автоматические проверки.',
+  'services.security.title': 'Пентест в согласованных границах',
+  'services.security.description':
+    'Тестирование веб-приложений, сетей и инфраструктуры на junior-уровне: разведка, перечисление ресурсов и проверка находок.',
+  'services.security.delivery':
+    'Отчёт с доказательствами, оценкой влияния и практическими рекомендациями.',
   'library.sources': 'Лабораторные платформы',
   'library.visitSource': 'Открыть платформу',
   'library.platformReports': 'Смотреть отчёты',

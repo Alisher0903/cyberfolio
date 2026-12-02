@@ -3,6 +3,7 @@ export const navLinks = [
   { id: 'about', href: '#about', icon: '◈' },
   { id: 'projects', href: '#projects', icon: '◉' },
   { id: 'skills', href: '#skills', icon: '◆' },
+  { id: 'services', href: '#services', icon: '◇' },
   { id: 'contact', href: '#contact', icon: '✉' },
 ] as const;
 

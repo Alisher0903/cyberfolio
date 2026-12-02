@@ -34,7 +34,10 @@ export default function ProjectDetailClient({
         aria-label={t('projects.navAria')}
       >
         <Link
-          href="/#projects"
+          href="/"
+          scroll={false}
+          data-home-section="projects"
+          data-restore-home="true"
           className="group flex items-center gap-2 font-mono text-sm text-text-secondary transition-colors hover:text-accent"
           aria-label={t('detail.backAria')}
         >

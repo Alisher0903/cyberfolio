@@ -7,6 +7,7 @@ import { MobileNavbar } from './navbar/MobileNavbar';
 import { navLinks, type NavId } from './navbar/navbar.config';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePortfolioData } from '@/features/portfolio/PortfolioDataProvider';
+import { navigateToSection, type HomeSection } from '@/lib/section-navigation';
 
 export default function Navbar() {
   const { projects } = usePortfolioData();
@@ -55,7 +56,7 @@ export default function Navbar() {
 
   const navigateTo = (href: string, id: NavId) => {
     setActive(id);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    navigateToSection(href.slice(1) as HomeSection);
   };
 
   if (isDesktop === undefined) return null;

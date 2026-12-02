@@ -3,6 +3,32 @@
  * so a missing or misspelled key breaks the type-check instead of the UI.
  */
 export const en = {
+  'nav.services': 'Services',
+  'services.heading': 'Development & security',
+  'services.description':
+    'Practical services built on frontend delivery, automation projects and hands-on security testing.',
+  'services.work': 'View my work',
+  'services.scope':
+    'Security testing is junior-level, permission-based and limited to an agreed scope. Findings include reproducible evidence and remediation guidance.',
+  'services.cta': 'Discuss a project',
+  'services.frontend.title': 'Frontend development',
+  'services.frontend.description':
+    'Responsive websites and web applications with React, Next.js and TypeScript — from interface design to API integration.',
+  'services.frontend.delivery':
+    'Accessible interfaces, maintainable components and performance-focused delivery.',
+  'services.dashboards.title': 'Admin panels & dashboards',
+  'services.dashboards.description':
+    'Business interfaces for CRM, booking and internal operations: role-based access, complex forms, tables, calendars and reporting.',
+  'services.dashboards.delivery': 'Clear workflows and reliable handling of data-heavy screens.',
+  'services.automation.title': 'Automation & custom tools',
+  'services.automation.description':
+    'Python and Bash tools, Telegram bots and API integrations that reduce repetitive work and connect existing systems.',
+  'services.automation.delivery': 'Documented workflows, structured outputs and automated checks.',
+  'services.security.title': 'Scoped penetration testing',
+  'services.security.description':
+    'Junior-level web, network and infrastructure testing: reconnaissance, enumeration and validation of security findings.',
+  'services.security.delivery':
+    'A focused report with evidence, impact and practical remediation steps.',
   'library.sources': 'Lab platforms',
   'library.visitSource': 'Visit platform',
   'library.platformReports': 'View reports',

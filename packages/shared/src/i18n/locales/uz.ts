@@ -5,6 +5,34 @@ import type { Dictionary } from './en';
  * Tutuq belgisi (ʼ) soʻz oʻrtasida ishlatiladi: sanʼat, maʼlumot.
  */
 export const uz: Dictionary = {
+  'nav.services': 'Xizmatlar',
+  'services.heading': 'Dasturlash va xavfsizlik',
+  'services.description':
+    'Frontend loyihalari, avtomatlashtirish va amaliy xavfsizlik tajribasiga asoslangan xizmatlar.',
+  'services.work': 'Ishlarimni ko‘rish',
+  'services.scope':
+    'Xavfsizlik sinovlari junior darajasida, faqat ruxsat va kelishilgan scope doirasida bajariladi. Natijalar dalillar va tuzatish tavsiyalari bilan taqdim etiladi.',
+  'services.cta': 'Loyihani muhokama qilish',
+  'services.frontend.title': 'Frontend dasturlash',
+  'services.frontend.description':
+    'React, Next.js va TypeScript asosida moslashuvchan saytlar va veb-ilovalar — interfeysdan API integratsiyasigacha.',
+  'services.frontend.delivery':
+    'Qulay interfeyslar, tartibli komponentlar va tezkor ishlashga e’tibor.',
+  'services.dashboards.title': 'Boshqaruv panellari',
+  'services.dashboards.description':
+    'CRM, bron qilish va ichki jarayonlar uchun interfeyslar: rollar, murakkab formalar, jadvallar, kalendarlar va hisobotlar.',
+  'services.dashboards.delivery':
+    'Tushunarli ish jarayonlari va katta hajmdagi ma’lumotlar bilan qulay ishlash.',
+  'services.automation.title': 'Avtomatlashtirish va vositalar',
+  'services.automation.description':
+    'Takroriy ishlarni kamaytiradigan Python va Bash vositalari, Telegram botlar va tizimlarni bog‘lovchi API integratsiyalari.',
+  'services.automation.delivery':
+    'Hujjatlashtirilgan jarayonlar, tartibli natijalar va avtomatik tekshiruvlar.',
+  'services.security.title': 'Kelishilgan scope bo‘yicha pentest',
+  'services.security.description':
+    'Veb, tarmoq va infratuzilma xavfsizligini junior darajasida tekshirish: razvedka, enumeration va topilmalarni tasdiqlash.',
+  'services.security.delivery':
+    'Dalillar, ta’sir va amaliy tuzatish tavsiyalarini o‘z ichiga olgan hisobot.',
   'library.sources': 'Laboratoriya platformalari',
   'library.visitSource': 'Platformaga o‘tish',
   'library.platformReports': 'Hisobotlarni ko‘rish',

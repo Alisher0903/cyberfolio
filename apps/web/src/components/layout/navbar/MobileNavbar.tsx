@@ -48,7 +48,7 @@ export function MobileNavbar({ active, links, onNavigate }: NavbarViewProps) {
             const label = t(`nav.${link.id}` as MessageKey);
 
             return (
-              <li key={link.id} className="flex-1">
+              <li key={link.id} className="min-w-0 flex-1">
                 <button
                   type="button"
                   aria-current={isActive ? 'location' : undefined}
@@ -69,7 +69,7 @@ export function MobileNavbar({ active, links, onNavigate }: NavbarViewProps) {
                   </span>
                   <span
                     className={cn(
-                      'font-mono text-[9px] tracking-[0.05em] opacity-70',
+                      'font-mono text-[8px] min-[375px]:text-[9px] tracking-[0.05em] opacity-70',
                       isActive && 'font-semibold opacity-100',
                     )}
                   >

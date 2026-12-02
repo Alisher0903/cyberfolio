@@ -40,7 +40,7 @@ export const DesktopNavbar = forwardRef<HTMLElement, DesktopNavbarProps>(
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => onNavigate(link.href, link.id)}
                     className={cn(
-                      'relative rounded px-4 py-2 font-mono text-sm text-text-secondary transition-colors duration-300 hover:text-text-primary',
+                      'relative rounded px-3 py-2 font-mono text-sm text-text-secondary transition-colors duration-300 hover:text-text-primary',
                       isActive && 'bg-accent/[0.06] text-accent',
                     )}
                   >

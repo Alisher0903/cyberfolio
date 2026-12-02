@@ -7,6 +7,7 @@ import ScrollProgressBar from '@/components/layout/ScrollProgressBar';
 import ToTopButton from '@/components/layout/ToTopButton';
 import { I18nProvider } from '@/lib/i18n/I18nProvider';
 import { getRequestLocale } from '@/lib/i18n/server';
+import SectionNavigation from '@/components/layout/SectionNavigation';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -124,6 +125,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
 
         <I18nProvider initialLocale={locale}>
+          <SectionNavigation />
           {children}
           <ToTopButton />
         </I18nProvider>

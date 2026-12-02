@@ -43,7 +43,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6 lg:px-16">
         <div className="flex items-center gap-4 mb-10 md:mb-16">
           <p className="font-mono text-xs" style={{ color: '#00FF87' }}>
-            05 / {t('contact.label')}
+            06 / {t('contact.label')}
           </p>
           <div className="flex-1 h-px" style={{ backgroundColor: '#0E2030' }} />
         </div>

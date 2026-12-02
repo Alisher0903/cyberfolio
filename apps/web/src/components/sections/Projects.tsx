@@ -45,12 +45,20 @@ export default function Projects() {
         invalidateOnRefresh: true,
         pin: container,
         pinSpacing: true,
+        onRefresh: (self) => {
+          section.dataset.projectStart = String(self.start);
+          section.dataset.projectEnd = String(self.end);
+        },
         onUpdate: (self) => {
+          section.dataset.projectProgress = String(self.progress);
           const idx = Math.min(Math.floor(self.progress * total), total - 1);
           setActiveIndex(idx);
           if (progressRef.current) progressRef.current.style.width = `${self.progress * 100}%`;
         },
       });
+      section.dataset.projectsReady = 'true';
+      section.dataset.projectStart = String(triggerRef.current.start);
+      section.dataset.projectEnd = String(triggerRef.current.end);
 
       gsap.fromTo(
         '.projects-heading',
@@ -62,6 +70,7 @@ export default function Projects() {
     return () => {
       ctx.revert();
       triggerRef.current = null;
+      delete section.dataset.projectsReady;
     };
   }, [projects.length]);
 

@@ -44,7 +44,10 @@ export default function LibraryClient() {
       <header className="border-b border-border bg-bg/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 md:px-6">
           <Link
-            href="/#library"
+            href="/"
+            scroll={false}
+            data-home-section="library"
+            data-restore-home="true"
             className="font-mono text-sm text-text-secondary hover:text-accent"
           >
             ← {t('library.back')}

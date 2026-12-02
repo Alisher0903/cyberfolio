@@ -2,6 +2,34 @@ import type { Dictionary } from './en';
 
 /** Ўзбекча (кирилл). Тутқи белгиси (ъ) сўз ўртасида: маълумот, эълон. */
 export const uzCyrl: Dictionary = {
+  'nav.services': 'Хизматлар',
+  'services.heading': 'Дастурлаш ва хавфсизлик',
+  'services.description':
+    'Frontend лойиҳалари, автоматлаштириш ва амалий хавфсизлик тажрибасига асосланган хизматлар.',
+  'services.work': 'Ишларимни кўриш',
+  'services.scope':
+    'Хавфсизлик синовлари junior даражасида, фақат рухсат ва келишилган scope доирасида бажарилади. Натижалар далиллар ва тузатиш тавсиялари билан тақдим этилади.',
+  'services.cta': 'Лойиҳани муҳокама қилиш',
+  'services.frontend.title': 'Frontend дастурлаш',
+  'services.frontend.description':
+    'React, Next.js ва TypeScript асосида мослашувчан сайтлар ва веб-иловалар — интерфейсдан API интеграциясигача.',
+  'services.frontend.delivery':
+    'Қулай интерфейслар, тартибли компонентлар ва тезкор ишлашга эътибор.',
+  'services.dashboards.title': 'Бошқарув панеллари',
+  'services.dashboards.description':
+    'CRM, брон қилиш ва ички жараёнлар учун интерфейслар: роллар, мураккаб формалар, жадваллар, календарлар ва ҳисоботлар.',
+  'services.dashboards.delivery':
+    'Тушунарли иш жараёнлари ва катта ҳажмдаги маълумотлар билан қулай ишлаш.',
+  'services.automation.title': 'Автоматлаштириш ва воситалар',
+  'services.automation.description':
+    'Такрорий ишларни камайтирадиган Python ва Bash воситалари, Telegram ботлар ва тизимларни боғловчи API интеграциялари.',
+  'services.automation.delivery':
+    'Ҳужжатлаштирилган жараёнлар, тартибли натижалар ва автоматик текширувлар.',
+  'services.security.title': 'Келишилган scope бўйича пентест',
+  'services.security.description':
+    'Веб, тармоқ ва инфратузилма хавфсизлигини junior даражасида текшириш: разведка, enumeration ва топилмаларни тасдиқлаш.',
+  'services.security.delivery':
+    'Далиллар, таъсир ва амалий тузатиш тавсияларини ўз ичига олган ҳисобот.',
   'library.sources': 'Лаборатория платформалари',
   'library.visitSource': 'Платформага ўтиш',
   'library.platformReports': 'Ҳисоботларни кўриш',
