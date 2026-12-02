@@ -2,6 +2,7 @@
 
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import { navigateToSection } from '@/lib/section-navigation';
+import { usePortfolioData } from '@/features/portfolio/PortfolioDataProvider';
 
 const serviceKeys = ['frontend', 'dashboards', 'automation', 'security'] as const;
 const symbols = ['</>', '▦', '>_', '⌁'];
@@ -14,6 +15,7 @@ const stacks = [
 
 export default function Services() {
   const { t } = useI18n();
+  const { projects } = usePortfolioData();
   return (
     <section
       id="services"
@@ -30,7 +32,7 @@ export default function Services() {
           </div>
           <button
             type="button"
-            onClick={() => navigateToSection('projects')}
+            onClick={() => navigateToSection(projects.length ? 'projects' : 'library')}
             className="rounded border border-border px-4 py-3 font-mono text-sm text-text-secondary transition-colors hover:border-accent/40 hover:text-accent"
           >
             {t('services.work')} ↗
