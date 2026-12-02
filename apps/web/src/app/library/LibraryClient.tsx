@@ -8,7 +8,7 @@ import { useI18n } from '@/lib/i18n/I18nProvider';
 import { library, currentResume, htbProfile, formatFileSize } from '@/features/library/library';
 
 export default function LibraryClient() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const router = useRouter();
   const kind = searchParams.get('type') === 'certificates' ? 'certificates' : 'reports';
@@ -20,16 +20,13 @@ export default function LibraryClient() {
     [documents],
   );
   const activeCategory = categories.includes(category) ? category : '';
-  const visible = documents
-    .filter(
-      (document) =>
-        (!activeCategory || document.category === activeCategory) &&
-        `${document.title} ${document.category}`
-          .toLocaleLowerCase()
-          .includes(query.trim().toLocaleLowerCase()),
-    )
-    .sort((a, b) => a.title.localeCompare(b.title, locale === 'uz-cyrl' ? 'uz' : locale));
-
+  const visible = documents.filter(
+    (document) =>
+      (!activeCategory || document.category === activeCategory) &&
+      `${document.title} ${document.category}`
+        .toLocaleLowerCase()
+        .includes(query.trim().toLocaleLowerCase()),
+  );
   const updateFilters = (type: string, nextCategory = '') => {
     const params = new URLSearchParams({ type });
     if (nextCategory) params.set('category', nextCategory);

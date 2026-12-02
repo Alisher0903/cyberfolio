@@ -48,7 +48,9 @@ export async function scanLibrary(root) {
   if (documents.filter((document) => document.kind === 'resume').length > 1) {
     throw new Error('Keep only one current resume PDF in library/resume.');
   }
-  return documents;
+  // Sort once at build time: Node and browser ICU versions can disagree on
+  // collation, which would otherwise cause a React hydration mismatch.
+  return documents.sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
