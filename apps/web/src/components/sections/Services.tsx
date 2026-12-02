@@ -65,10 +65,7 @@ export default function Services() {
             </article>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-accent/20 bg-accent/[0.03] p-6">
-          <p className="max-w-2xl text-sm leading-relaxed text-text-secondary">
-            {t('services.scope')}
-          </p>
+        <div className="mt-8 flex justify-end">
           <button
             type="button"
             onClick={() => navigateToSection('contact')}

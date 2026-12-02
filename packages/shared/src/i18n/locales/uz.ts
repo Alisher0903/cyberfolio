@@ -8,10 +8,8 @@ export const uz: Dictionary = {
   'nav.services': 'Xizmatlar',
   'services.heading': 'Dasturlash va xavfsizlik',
   'services.description':
-    'Frontend loyihalari, avtomatlashtirish va amaliy xavfsizlik tajribasiga asoslangan xizmatlar.',
+    'Veb-ilovalar, biznes tizimlari, avtomatlashtirish va xavfsizlikni tekshirish xizmatlari.',
   'services.work': 'Ishlarimni ko‘rish',
-  'services.scope':
-    'Xavfsizlik sinovlari junior darajasida, faqat ruxsat va kelishilgan scope doirasida bajariladi. Natijalar dalillar va tuzatish tavsiyalari bilan taqdim etiladi.',
   'services.cta': 'Loyihani muhokama qilish',
   'services.frontend.title': 'Frontend dasturlash',
   'services.frontend.description':
@@ -28,11 +26,11 @@ export const uz: Dictionary = {
     'Takroriy ishlarni kamaytiradigan Python va Bash vositalari, Telegram botlar va tizimlarni bog‘lovchi API integratsiyalari.',
   'services.automation.delivery':
     'Hujjatlashtirilgan jarayonlar, tartibli natijalar va avtomatik tekshiruvlar.',
-  'services.security.title': 'Kelishilgan scope bo‘yicha pentest',
+  'services.security.title': 'Penetration testing',
   'services.security.description':
-    'Veb, tarmoq va infratuzilma xavfsizligini junior darajasida tekshirish: razvedka, enumeration va topilmalarni tasdiqlash.',
+    'Veb-ilovalar, tarmoq va infratuzilma xavfsizligini tekshirish: hujum yuzasini aniqlash, zaifliklarni tahlil qilish va amalda tasdiqlash.',
   'services.security.delivery':
-    'Dalillar, ta’sir va amaliy tuzatish tavsiyalarini o‘z ichiga olgan hisobot.',
+    'Ustuvorlik bo‘yicha saralangan topilmalar, dalillar va tuzatish bo‘yicha aniq tavsiyalar.',
   'library.sources': 'Laboratoriya platformalari',
   'library.visitSource': 'Platformaga o‘tish',
   'library.platformReports': 'Hisobotlarni ko‘rish',

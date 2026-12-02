@@ -5,11 +5,8 @@
 export const en = {
   'nav.services': 'Services',
   'services.heading': 'Development & security',
-  'services.description':
-    'Practical services built on frontend delivery, automation projects and hands-on security testing.',
+  'services.description': 'Web applications, business systems, automation and penetration testing.',
   'services.work': 'View my work',
-  'services.scope':
-    'Security testing is junior-level, permission-based and limited to an agreed scope. Findings include reproducible evidence and remediation guidance.',
   'services.cta': 'Discuss a project',
   'services.frontend.title': 'Frontend development',
   'services.frontend.description':
@@ -24,11 +21,11 @@ export const en = {
   'services.automation.description':
     'Python and Bash tools, Telegram bots and API integrations that reduce repetitive work and connect existing systems.',
   'services.automation.delivery': 'Documented workflows, structured outputs and automated checks.',
-  'services.security.title': 'Scoped penetration testing',
+  'services.security.title': 'Penetration testing',
   'services.security.description':
-    'Junior-level web, network and infrastructure testing: reconnaissance, enumeration and validation of security findings.',
+    'Web application, network and infrastructure security testing, from reconnaissance and attack-surface mapping to vulnerability validation.',
   'services.security.delivery':
-    'A focused report with evidence, impact and practical remediation steps.',
+    'Prioritised findings, supporting evidence and actionable remediation guidance.',
   'library.sources': 'Lab platforms',
   'library.visitSource': 'Visit platform',
   'library.platformReports': 'View reports',
