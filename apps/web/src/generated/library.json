@@ -224,6 +224,14 @@
     "bytes": 939548
   },
   {
+    "id": "certificates/Cisco Networking Academy/Introduction_to_Cybersecurity.pdf",
+    "kind": "certificates",
+    "category": "Cisco Networking Academy",
+    "title": "Introduction to Cybersecurity",
+    "url": "/library/certificates/Cisco%20Networking%20Academy/Introduction_to_Cybersecurity.pdf",
+    "bytes": 222609
+  },
+  {
     "id": "reports/DockerLabs/Mapache2-Report.pdf",
     "kind": "reports",
     "category": "DockerLabs",
