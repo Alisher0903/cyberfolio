@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { DM_Sans, JetBrains_Mono, Syne } from 'next/font/google';
 import './globals.css';
 import { LOCALE_META, translate } from '@alisherdev/shared';
 import CustomCursorWrapper from '@/components/layout/CustomCursorWrapper';
@@ -9,6 +10,19 @@ import { I18nProvider } from '@/lib/i18n/I18nProvider';
 import { getRequestLocale } from '@/lib/i18n/server';
 import SectionNavigation from '@/components/layout/SectionNavigation';
 import { siteConfig } from '@/config/site';
+
+// Self-hosted by next/font; tailwind.config maps these variables to font-display/body/mono.
+const syne = Syne({ subsets: ['latin', 'latin-ext'], variable: '--font-syne', display: 'swap' });
+const dmSans = DM_Sans({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -75,10 +89,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getRequestLocale();
   return (
-    <html lang={LOCALE_META[locale].htmlLang} className="scroll-smooth">
+    <html
+      lang={LOCALE_META[locale].htmlLang}
+      className={`scroll-smooth ${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
