@@ -3,6 +3,7 @@ import {
   contactMessageSchema,
   experienceSchema,
   projectSchema,
+  resumeDataSchema,
   skillCategorySchema,
   socialLinkSchema,
 } from './schemas';
@@ -56,5 +57,43 @@ describe('API input schemas', () => {
   it('normalizes experience and skill defaults', () => {
     expect(experienceSchema.parse({ role: 'Engineer', company: 'Company' }).tags).toEqual([]);
     expect(skillCategorySchema.parse({ name: 'Frontend', slug: 'frontend' }).skills).toEqual([]);
+  });
+
+  it('accepts every resume template and accent colour, and rejects unknown ones', () => {
+    const resume = {
+      name: 'A',
+      title: '',
+      email: '',
+      phone: '',
+      location: '',
+      website: '',
+      github: '',
+      linkedin: '',
+      summary: '',
+      work: [],
+      education: [],
+      projects: [],
+      skillGroups: [],
+      trainings: [],
+      languages: [],
+      colorTheme: 'navy',
+      layoutStyle: 'professional',
+      showPhoto: false,
+    };
+    for (const layoutStyle of [
+      'professional',
+      'classic',
+      'modern',
+      'minimal',
+      'compact',
+      'terminal',
+    ]) {
+      expect(resumeDataSchema.safeParse({ ...resume, layoutStyle }).success).toBe(true);
+    }
+    for (const colorTheme of ['navy', 'slate', 'green', 'cyan', 'red', 'amber', 'violet']) {
+      expect(resumeDataSchema.safeParse({ ...resume, colorTheme }).success).toBe(true);
+    }
+    expect(resumeDataSchema.safeParse({ ...resume, layoutStyle: 'fancy' }).success).toBe(false);
+    expect(resumeDataSchema.safeParse({ ...resume, colorTheme: 'pink' }).success).toBe(false);
   });
 });

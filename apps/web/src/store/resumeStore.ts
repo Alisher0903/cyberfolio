@@ -1,8 +1,17 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type ColorTheme = 'green' | 'cyan' | 'red' | 'amber' | 'violet';
-export type LayoutStyle = 'modern' | 'minimal' | 'terminal';
+export const colorThemeIds = ['navy', 'slate', 'green', 'cyan', 'red', 'amber', 'violet'] as const;
+export const layoutStyleIds = [
+  'professional',
+  'classic',
+  'modern',
+  'minimal',
+  'compact',
+  'terminal',
+] as const;
+export type ColorTheme = (typeof colorThemeIds)[number];
+export type LayoutStyle = (typeof layoutStyleIds)[number];
 
 export interface WorkItem {
   id: string;
@@ -123,8 +132,8 @@ const defaultData: ResumeData = {
   ],
   trainings: [],
   languages: [{ id: 'l1', language: 'English', proficiency: 'Professional working proficiency' }],
-  colorTheme: 'green',
-  layoutStyle: 'modern',
+  colorTheme: 'navy',
+  layoutStyle: 'professional',
   showPhoto: false,
 };
 
@@ -281,14 +290,19 @@ export const useResumeStore = create<ResumeStore>()(
       migrate: (persisted) => persisted as ResumeStore,
       merge: (persisted, current) => {
         const saved = persisted as Partial<ResumeStore> | undefined;
+        const savedData: Partial<ResumeData> = saved?.data ?? {};
         return {
           ...current,
           ...saved,
           data: {
             ...current.data,
-            ...saved?.data,
-            trainings: saved?.data?.trainings ?? [],
-            languages: saved?.data?.languages ?? [],
+            ...savedData,
+            trainings: savedData.trainings ?? [],
+            languages: savedData.languages ?? [],
+            colorTheme: isColorTheme(savedData.colorTheme) ? savedData.colorTheme : 'navy',
+            layoutStyle: isLayoutStyle(savedData.layoutStyle)
+              ? savedData.layoutStyle
+              : 'professional',
           },
         };
       },
@@ -296,10 +310,24 @@ export const useResumeStore = create<ResumeStore>()(
   ),
 );
 
-export const themeColors: Record<ColorTheme, { primary: string; dim: string; bg: string }> = {
-  green: { primary: '#00FF87', dim: '#00CC6A', bg: 'rgba(0,255,135,0.06)' },
-  cyan: { primary: '#00D4FF', dim: '#0099BB', bg: 'rgba(0,212,255,0.06)' },
-  red: { primary: '#FF3B6B', dim: '#CC2255', bg: 'rgba(255,59,107,0.06)' },
-  amber: { primary: '#FFB800', dim: '#CC9200', bg: 'rgba(255,184,0,0.06)' },
-  violet: { primary: '#A855F7', dim: '#7C3AED', bg: 'rgba(168,85,247,0.06)' },
+/**
+ * `primary` is a print-safe accent that keeps contrast on white paper.
+ * `soft` is a light tint for bands and sidebars. `neon` is used only on the dark terminal template.
+ */
+export const themeColors: Record<ColorTheme, { primary: string; soft: string; neon: string }> = {
+  navy: { primary: '#1F3A5F', soft: '#EEF2F7', neon: '#5AB0FF' },
+  slate: { primary: '#334155', soft: '#F1F4F8', neon: '#CBD5E1' },
+  green: { primary: '#0F6E56', soft: '#EAF4F0', neon: '#00FF87' },
+  cyan: { primary: '#0B6A86', soft: '#E8F3F7', neon: '#00D4FF' },
+  red: { primary: '#9B1C31', soft: '#F8ECEE', neon: '#FF3B6B' },
+  amber: { primary: '#9A5B06', soft: '#FAF3E6', neon: '#FFB800' },
+  violet: { primary: '#5B3A9B', soft: '#F1EDF8', neon: '#B98AFF' },
 };
+
+export function isColorTheme(value: unknown): value is ColorTheme {
+  return typeof value === 'string' && (colorThemeIds as readonly string[]).includes(value);
+}
+
+export function isLayoutStyle(value: unknown): value is LayoutStyle {
+  return typeof value === 'string' && (layoutStyleIds as readonly string[]).includes(value);
+}

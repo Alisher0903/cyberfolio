@@ -174,8 +174,8 @@ export const resumeDataSchema = z.object({
   languages: z
     .array(z.object({ id: resumeItemId, language: shortText, proficiency: shortText }))
     .max(30),
-  colorTheme: z.enum(['green', 'cyan', 'red', 'amber', 'violet']),
-  layoutStyle: z.enum(['modern', 'minimal', 'terminal']),
+  colorTheme: z.enum(['navy', 'slate', 'green', 'cyan', 'red', 'amber', 'violet']),
+  layoutStyle: z.enum(['professional', 'classic', 'modern', 'minimal', 'compact', 'terminal']),
   showPhoto: z.boolean(),
 });
 

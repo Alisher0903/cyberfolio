@@ -393,7 +393,8 @@ a:focus-visible {
     text-decoration: none;
   }
 
-  /* Reset resume preview for print */
+  /* Reset resume preview for print. Each template sets its own padding;
+     clone repeats it on every printed page of a long resume. */
   #resume-preview {
     transform: none !important;
     box-shadow: none !important;
@@ -402,9 +403,9 @@ a:focus-visible {
     min-height: 297mm !important;
     max-height: none !important;
     margin: 0 !important;
-    padding: 16mm 14mm !important;
-    page-break-after: avoid;
     overflow: visible !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   @page {

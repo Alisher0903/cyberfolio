@@ -1,0 +1,748 @@
+/* ─────────────────────────────────────────────────────────────
+   Resume templates. One semantic markup (ResumePreview.tsx),
+   styled per template by the .rt-<template> class on the root.
+   Units are print units so the PDF matches the preview.
+   ───────────────────────────────────────────────────────────── */
+
+.rt {
+  --rt-ink: #1b1f24;
+  --rt-muted: #5a6270;
+  --rt-faint: #8a919c;
+  --rt-rule: #d8dce2;
+  --rt-pad-y: 15mm;
+  --rt-pad-x: 16mm;
+  --rt-sans-stack: var(--rt-font-sans), 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  --rt-display-stack: var(--rt-font-display), var(--rt-sans-stack);
+  --rt-serif-stack: var(--rt-font-serif), 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --rt-mono-stack: var(--rt-font-mono), 'JetBrains Mono', Consolas, monospace;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  padding: var(--rt-pad-y) var(--rt-pad-x);
+  background: #fff;
+  color: var(--rt-ink);
+  font-family: var(--rt-sans-stack);
+  font-size: 9.4pt;
+  line-height: 1.45;
+  text-align: left;
+  transform-origin: top left;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'kern', 'liga';
+  overflow-wrap: anywhere;
+}
+
+.rt-screen {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.rt *,
+.rt *::before,
+.rt *::after {
+  box-sizing: border-box;
+}
+
+.rt h1,
+.rt h2,
+.rt h3,
+.rt p,
+.rt ul {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.rt ul {
+  list-style: none;
+}
+
+.rt a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Header ───────────────────────────────────── */
+.rt-name {
+  font-family: var(--rt-display-stack);
+  font-size: 23pt !important;
+  font-weight: 700 !important;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--rt-ink);
+}
+
+.rt-title {
+  margin-top: 3pt !important;
+  font-size: 11pt;
+  font-weight: 500;
+  color: var(--rt-accent);
+}
+
+.rt-contact {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2pt;
+  margin-top: 7pt !important;
+  font-size: 8.6pt;
+  color: var(--rt-muted);
+}
+
+.rt-header .rt-contact li + li::before {
+  content: '';
+  display: inline-block;
+  width: 3pt;
+  height: 3pt;
+  margin: 0 7pt 1.5pt;
+  border-radius: 50%;
+  background: var(--rt-rule);
+  vertical-align: middle;
+}
+
+/* ── Sections ─────────────────────────────────── */
+.rt-section {
+  margin-top: 12pt;
+}
+
+.rt-h2 {
+  margin-bottom: 6pt !important;
+  padding-bottom: 3pt;
+  border-bottom: 0.75pt solid var(--rt-rule);
+  font-family: var(--rt-display-stack);
+  font-size: 8.6pt !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rt-accent);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.rt-summary {
+  color: #333a44;
+}
+
+/* ── Entries ──────────────────────────────────── */
+.rt-entry {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rt-entry + .rt-entry {
+  margin-top: 8pt;
+}
+
+.rt-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10pt;
+}
+
+.rt-entry-title {
+  font-size: 10pt !important;
+  font-weight: 600 !important;
+  color: var(--rt-ink);
+}
+
+.rt-date {
+  flex-shrink: 0;
+  font-size: 8.5pt;
+  color: var(--rt-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rt-entry-sub {
+  font-weight: 500;
+  color: var(--rt-accent);
+}
+
+.rt-tech {
+  font-weight: 400;
+  color: var(--rt-muted);
+}
+
+.rt-credential,
+.rt-gpa {
+  font-weight: 400;
+  color: var(--rt-muted);
+}
+
+.rt-credential::before,
+.rt-gpa::before {
+  content: '·';
+  margin: 0 5pt;
+  color: var(--rt-faint);
+}
+
+.rt-desc {
+  margin-top: 2pt !important;
+  color: #333a44;
+}
+
+.rt-bullets {
+  margin-top: 3pt !important;
+}
+
+.rt-bullets li {
+  position: relative;
+  padding-left: 11pt;
+  color: #333a44;
+}
+
+.rt-bullets li + li {
+  margin-top: 1.5pt;
+}
+
+.rt-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2pt;
+  top: 0.62em;
+  width: 3.2pt;
+  height: 3.2pt;
+  border-radius: 50%;
+  background: var(--rt-accent);
+}
+
+/* ── Skills & languages ───────────────────────── */
+.rt-skill-row {
+  display: grid;
+  grid-template-columns: 30mm 1fr;
+  gap: 10pt;
+  break-inside: avoid;
+}
+
+.rt-skill-row + .rt-skill-row {
+  margin-top: 2.5pt;
+}
+
+.rt-skill-cat {
+  font-weight: 600;
+  color: var(--rt-ink);
+}
+
+.rt-skill-list {
+  color: #333a44;
+}
+
+.rt-skill + .rt-skill::before {
+  content: ', ';
+}
+
+.rt-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3pt 16pt;
+}
+
+.rt-lang {
+  font-weight: 600;
+}
+
+.rt-level {
+  color: var(--rt-muted);
+}
+
+.rt-level::before {
+  content: ' — ';
+  color: var(--rt-faint);
+}
+
+/* ═════════════ Professional ═════════════ */
+.rt-professional .rt-header {
+  padding-bottom: 10pt;
+  border-bottom: 2pt solid var(--rt-accent);
+}
+
+/* ═════════════ Classic ═════════════
+   Serif, centered, restrained colour. Suits public sector,
+   education, law and finance. */
+.rt-classic {
+  font-family: var(--rt-serif-stack);
+  font-size: 10pt;
+  line-height: 1.42;
+  --rt-pad-x: 18mm;
+}
+
+.rt-classic .rt-header {
+  text-align: center;
+  padding-bottom: 9pt;
+  border-bottom: 0.75pt solid var(--rt-ink);
+}
+
+.rt-classic .rt-name {
+  font-family: var(--rt-serif-stack);
+  font-size: 22pt !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rt-classic .rt-title {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 11.5pt;
+}
+
+.rt-classic .rt-contact {
+  justify-content: center;
+  font-size: 9pt;
+}
+
+.rt-classic .rt-h2 {
+  font-family: var(--rt-serif-stack);
+  font-size: 10.5pt !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em;
+  color: var(--rt-ink);
+  border-bottom-color: var(--rt-ink);
+}
+
+.rt-classic .rt-h2 span {
+  color: var(--rt-accent);
+}
+
+.rt-classic .rt-entry-title {
+  font-size: 10.5pt !important;
+}
+
+.rt-classic .rt-entry-sub {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rt-ink);
+}
+
+.rt-classic .rt-date {
+  font-size: 9.5pt;
+  font-style: italic;
+}
+
+.rt-classic .rt-bullets li::before {
+  content: '–';
+  top: 0;
+  left: 1pt;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--rt-ink);
+}
+
+/* ═════════════ Modern (sidebar) ═════════════ */
+.rt-modern {
+  --rt-side-w: 64mm;
+  display: grid;
+  grid-template-columns: var(--rt-side-w) 1fr;
+  grid-template-areas:
+    'side head'
+    'side main';
+  grid-template-rows: auto 1fr;
+  padding: 0;
+}
+
+.rt-modern .rt-body {
+  display: contents;
+}
+
+.rt-modern .rt-header {
+  grid-area: head;
+  padding: 16mm 15mm 0 11mm;
+}
+
+.rt-modern .rt-main {
+  grid-area: main;
+  padding: 0 15mm 14mm 11mm;
+}
+
+.rt-modern .rt-side {
+  grid-area: side;
+  padding: 16mm 9mm 14mm 12mm;
+  background: var(--rt-soft);
+  border-left: 4pt solid var(--rt-accent);
+  font-size: 8.8pt;
+}
+
+.rt-modern .rt-name {
+  font-size: 25pt !important;
+}
+
+.rt-modern .rt-side .rt-section:first-child {
+  margin-top: 0;
+}
+
+.rt-modern .rt-side .rt-h2 {
+  border-bottom-color: color-mix(in srgb, var(--rt-accent) 25%, transparent);
+}
+
+.rt-modern .rt-side .rt-contact {
+  display: block;
+  margin-top: 0 !important;
+  font-size: 8.6pt;
+  color: var(--rt-ink);
+}
+
+.rt-modern .rt-side .rt-contact li + li {
+  margin-top: 3pt;
+}
+
+.rt-modern .rt-side .rt-skill-row {
+  display: block;
+}
+
+.rt-modern .rt-side .rt-skill-row + .rt-skill-row {
+  margin-top: 7pt;
+}
+
+.rt-modern .rt-side .rt-skill-cat {
+  display: block;
+  margin-bottom: 3pt;
+}
+
+.rt-modern .rt-side .rt-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3pt;
+}
+
+.rt-modern .rt-side .rt-skill {
+  padding: 1pt 5pt;
+  border: 0.6pt solid color-mix(in srgb, var(--rt-accent) 22%, transparent);
+  border-radius: 3pt;
+  background: #fff;
+  font-size: 8.2pt;
+}
+
+.rt-modern .rt-side .rt-skill + .rt-skill::before {
+  content: none;
+}
+
+.rt-modern .rt-side .rt-entry-head {
+  display: block;
+}
+
+.rt-modern .rt-side .rt-entry-title {
+  font-size: 9.2pt !important;
+}
+
+.rt-modern .rt-side .rt-entry-sub {
+  font-weight: 400;
+  color: var(--rt-ink);
+}
+
+.rt-modern .rt-side .rt-languages {
+  display: block;
+}
+
+.rt-modern .rt-side .rt-languages li + li {
+  margin-top: 2pt;
+}
+
+/* ═════════════ Minimal ═════════════
+   Monochrome, labels in a left column, lots of air. */
+.rt-minimal {
+  --rt-pad-x: 18mm;
+  --rt-pad-y: 18mm;
+  font-size: 9.3pt;
+  line-height: 1.55;
+}
+
+.rt-minimal .rt-header {
+  padding-bottom: 14pt;
+}
+
+.rt-minimal .rt-name {
+  font-family: var(--rt-sans-stack);
+  font-size: 26pt !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+}
+
+.rt-minimal .rt-title {
+  color: var(--rt-muted);
+  font-weight: 400;
+}
+
+.rt-minimal .rt-section {
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 8pt;
+  margin-top: 0;
+  padding: 11pt 0;
+  border-top: 0.6pt solid var(--rt-rule);
+}
+
+.rt-minimal .rt-h2 {
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  font-family: var(--rt-sans-stack);
+  font-size: 7.8pt !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em;
+  color: var(--rt-faint);
+  line-height: 1.9;
+}
+
+.rt-minimal .rt-entry-sub {
+  color: var(--rt-muted);
+  font-weight: 400;
+}
+
+.rt-minimal .rt-bullets li::before {
+  background: var(--rt-faint);
+}
+
+.rt-minimal .rt-skill-row {
+  grid-template-columns: 26mm 1fr;
+}
+
+/* ═════════════ Compact ═════════════ */
+.rt-compact {
+  --rt-pad-y: 11mm;
+  --rt-pad-x: 13mm;
+  font-size: 8.8pt;
+  line-height: 1.38;
+}
+
+.rt-compact .rt-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 14pt;
+  padding-bottom: 7pt;
+  border-bottom: 1.5pt solid var(--rt-accent);
+}
+
+.rt-compact .rt-name {
+  font-size: 19pt !important;
+}
+
+.rt-compact .rt-title {
+  font-size: 10pt;
+}
+
+.rt-compact .rt-header .rt-contact {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1pt 14pt;
+  margin-top: 0 !important;
+  font-size: 8.2pt;
+  text-align: right;
+}
+
+.rt-compact .rt-header .rt-contact li + li::before {
+  content: none;
+}
+
+.rt-compact .rt-section {
+  margin-top: 8pt;
+}
+
+.rt-compact .rt-h2 {
+  margin-bottom: 4pt !important;
+  padding: 2pt 6pt;
+  border: 0;
+  border-radius: 2pt;
+  background: var(--rt-soft);
+  font-size: 8pt !important;
+}
+
+.rt-compact .rt-entry + .rt-entry {
+  margin-top: 5pt;
+}
+
+.rt-compact .rt-entry-title {
+  font-size: 9.4pt !important;
+}
+
+.rt-compact .rt-skill-row {
+  grid-template-columns: 27mm 1fr;
+}
+
+/* ═════════════ Terminal ═════════════ */
+.rt-terminal {
+  --rt-ink: #e8f4fd;
+  --rt-muted: #8fb2c9;
+  --rt-faint: #4a6478;
+  --rt-rule: #13283a;
+  --rt-accent: var(--rt-neon);
+  background: #070d12;
+  color: var(--rt-ink);
+  font-family: var(--rt-mono-stack);
+  font-size: 8.6pt;
+  line-height: 1.55;
+  padding-bottom: 22mm;
+}
+
+.rt-terminal .rt-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14pt;
+  padding-bottom: 10pt;
+  border-bottom: 0.75pt solid var(--rt-rule);
+}
+
+.rt-terminal .rt-name {
+  font-family: var(--rt-mono-stack);
+  font-size: 20pt !important;
+  letter-spacing: -0.02em;
+}
+
+.rt-terminal .rt-name::before {
+  content: '$ ';
+  color: var(--rt-accent);
+}
+
+.rt-terminal .rt-title {
+  font-size: 9.5pt;
+  letter-spacing: 0.04em;
+}
+
+.rt-terminal .rt-header .rt-contact {
+  display: block;
+  margin-top: 0 !important;
+  font-size: 8pt;
+  text-align: right;
+}
+
+.rt-terminal .rt-header .rt-contact li + li::before {
+  content: none;
+}
+
+.rt-terminal .rt-contact li::before {
+  content: attr(data-k) ': ';
+  color: var(--rt-faint);
+}
+
+.rt-terminal .rt-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16pt;
+}
+
+.rt-terminal .rt-h2 {
+  border: 0;
+  padding: 0;
+  font-family: var(--rt-mono-stack);
+  font-size: 8pt !important;
+}
+
+.rt-terminal .rt-h2::before {
+  content: '// ';
+  opacity: 0.5;
+}
+
+.rt-terminal .rt-summary,
+.rt-terminal .rt-desc,
+.rt-terminal .rt-bullets li,
+.rt-terminal .rt-skill-list {
+  color: var(--rt-muted);
+}
+
+.rt-terminal .rt-entry-sub {
+  font-weight: 400;
+}
+
+.rt-terminal .rt-bullets li::before {
+  content: '›';
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--rt-accent);
+}
+
+.rt-terminal .rt-skill-row {
+  display: block;
+}
+
+.rt-terminal .rt-skill-row + .rt-skill-row {
+  margin-top: 6pt;
+}
+
+.rt-terminal .rt-skill-cat {
+  display: block;
+  color: var(--rt-ink);
+}
+
+.rt-terminal .rt-skill + .rt-skill::before {
+  content: ' · ';
+  color: var(--rt-faint);
+}
+
+.rt-terminal .rt-side .rt-entry-head {
+  display: block;
+}
+
+.rt-terminal .rt-languages {
+  display: block;
+}
+
+.rt-terminal .rt-footer {
+  position: absolute;
+  right: var(--rt-pad-x);
+  bottom: 9mm;
+  left: var(--rt-pad-x);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 5pt;
+  border-top: 0.75pt solid var(--rt-rule);
+  font-size: 7.5pt;
+  color: var(--rt-faint);
+}
+
+.rt-terminal .rt-footer-status {
+  color: var(--rt-accent);
+}
+
+/* ── Print: repeat page-wide backgrounds on every page ──
+   Fixed elements are repeated on each printed page, so the sidebar tint and the
+   terminal background cover page 2+ instead of stopping where the content ends. */
+@media print {
+  .rt-modern,
+  .rt-terminal {
+    background: transparent;
+  }
+
+  .rt-modern .rt-side {
+    background: transparent;
+    border-left: 0;
+  }
+
+  /* The main column has no top padding on page 1 (the header sits above it).
+     Give it a cloned top padding, cancelled by a negative margin on page 1, so
+     page 2+ does not start at the paper edge. */
+  .rt-modern .rt-main,
+  .rt-modern .rt-side {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .rt-modern .rt-main {
+    margin-top: -14mm;
+    padding-top: 14mm;
+  }
+
+  .rt-modern::before,
+  .rt-terminal::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+  }
+
+  .rt-modern::before {
+    width: var(--rt-side-w);
+    background: var(--rt-soft);
+    border-left: 4pt solid var(--rt-accent);
+  }
+
+  .rt-terminal::before {
+    right: 0;
+    background: #070d12;
+  }
+}

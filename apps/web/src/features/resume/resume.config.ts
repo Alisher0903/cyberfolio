@@ -18,8 +18,15 @@ export const layoutOptions: Array<{
   labelKey: MessageKey;
   descriptionKey: MessageKey;
 }> = [
+  {
+    id: 'professional',
+    labelKey: 'resume.layout.professional',
+    descriptionKey: 'resume.layout.professionalDesc',
+  },
+  { id: 'classic', labelKey: 'resume.layout.classic', descriptionKey: 'resume.layout.classicDesc' },
   { id: 'modern', labelKey: 'resume.layout.modern', descriptionKey: 'resume.layout.modernDesc' },
   { id: 'minimal', labelKey: 'resume.layout.minimal', descriptionKey: 'resume.layout.minimalDesc' },
+  { id: 'compact', labelKey: 'resume.layout.compact', descriptionKey: 'resume.layout.compactDesc' },
   {
     id: 'terminal',
     labelKey: 'resume.layout.terminal',
