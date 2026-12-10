@@ -108,26 +108,34 @@ async function findResume(key: string): Promise<{
 const updateTokenFor = (id: string, keyHash: string) =>
   resumeUpdateToken(hashSecrets().current, id, keyHash);
 
-async function checkResumeRateLimit(context: Context<{ Variables: Variables }>) {
+/**
+ * Records an attempt and reports whether it is within the limit. The check and the insert
+ * run atomically in Postgres (`consume_rate_limit`), so parallel requests cannot slip past.
+ */
+async function consumeRateLimit(
+  context: Context<{ Variables: Variables }>,
+  scope: 'contact' | 'resume',
+  limit: number,
+) {
   const ipKey = ipHash(
     hashSecrets().current,
-    'resume',
+    scope,
     clientIp(context.req.header('x-forwarded-for')),
   );
-  const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-  const client = db();
-  const { count, error } = await client
-    .from('resume_access_attempts')
-    .select('id', { count: 'exact', head: true })
-    .eq('ip_hash', ipKey)
-    .gte('created_at', oneHourAgo);
+  const { data, error } = await db().rpc('consume_rate_limit', {
+    p_scope: scope,
+    p_ip_hash: ipKey,
+    p_limit: limit,
+    p_window_seconds: 60 * 60,
+  });
   if (error) return { allowed: false, status: 500 as const };
-  if ((count ?? 0) >= 30) return { allowed: false, status: 429 as const };
-  const { error: writeError } = await client
-    .from('resume_access_attempts')
-    .insert({ ip_hash: ipKey });
-  return { allowed: !writeError, status: writeError ? (500 as const) : (200 as const) };
+  return data === true
+    ? { allowed: true, status: 200 as const }
+    : { allowed: false, status: 429 as const };
 }
+
+const checkResumeRateLimit = (context: Context<{ Variables: Variables }>) =>
+  consumeRateLimit(context, 'resume', 30);
 
 app.get('/health', (context) =>
   context.json({ status: 'ok', service: 'alisherdev-api', timestamp: new Date().toISOString() }),
@@ -189,30 +197,17 @@ app.post('/contact', async (context) => {
     return context.json({ error: 'Invalid message', issues: body.error.issues }, 400);
   if (body.data.website) return context.json({ accepted: true }, 202);
 
-  const ipKey = ipHash(
-    hashSecrets().current,
-    'contact',
-    clientIp(context.req.header('x-forwarded-for')),
-  );
-  const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-  const { count, error: rateReadError } = await db()
-    .from('contact_rate_limits')
-    .select('id', { count: 'exact', head: true })
-    .eq('ip_hash', ipKey)
-    .gte('created_at', oneHourAgo);
-  if (rateReadError) return context.json({ error: 'Could not verify request limit' }, 500);
-  if ((count ?? 0) >= 5) return context.json({ error: 'Too many messages. Try again later.' }, 429);
+  const limit = await consumeRateLimit(context, 'contact', 5);
+  if (!limit.allowed)
+    return limit.status === 429
+      ? context.json({ error: 'Too many messages. Try again later.' }, 429)
+      : context.json({ error: 'Could not verify request limit' }, 500);
 
   const { website: _honeypot, ...message } = body.data;
-  const client = db();
-  const [{ error }, { error: rateWriteError }] = await Promise.all([
-    client
-      .from('contact_messages')
-      .insert({ ...message, user_agent: context.req.header('User-Agent') ?? null }),
-    client.from('contact_rate_limits').insert({ ip_hash: ipKey }),
-  ]);
-
-  if (error || rateWriteError) return context.json({ error: 'Could not save message' }, 500);
+  const { error } = await db()
+    .from('contact_messages')
+    .insert({ ...message, user_agent: context.req.header('User-Agent') ?? null });
+  if (error) return context.json({ error: 'Could not save message' }, 500);
 
   const telegramSent = await sendTelegramContactNotification(message);
   return context.json({ accepted: true, telegramSent }, 201);
