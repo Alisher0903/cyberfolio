@@ -5,6 +5,22 @@ export const metricSchema = z.object({
   value: z.string().trim().min(1).max(80),
 });
 
+/** Empty, or an absolute http(s) URL. Blocks `javascript:` and other script-capable schemes. */
+const optionalWebUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((value) => value === '' || /^https?:\/\/[^\s]+$/i.test(value), 'Expected an http(s) URL')
+  .default('');
+
+/** Social links may also be mail or phone links. */
+const socialHref = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .refine((value) => /^(https?:\/\/|mailto:|tel:)[^\s]+$/i.test(value), 'Unsupported link scheme');
+
 export const projectSchema = z.object({
   slug: z
     .string()
@@ -24,8 +40,8 @@ export const projectSchema = z.object({
     .default('#00CC6A'),
   category: z.string().trim().max(120).default(''),
   year: z.string().trim().max(20).default(''),
-  live_url: z.string().trim().max(500).default(''),
-  github_url: z.string().trim().max(500).default(''),
+  live_url: optionalWebUrl,
+  github_url: optionalWebUrl,
   metrics: z.array(metricSchema).max(12).default([]),
   cover_image_path: z.string().trim().max(500).nullable().optional(),
   featured: z.boolean().default(false),
@@ -66,7 +82,7 @@ export const skillCategorySchema = z.object({
 export const socialLinkSchema = z.object({
   label: z.string().trim().min(1).max(80),
   handle: z.string().trim().max(160).default(''),
-  href: z.string().trim().min(1).max(500),
+  href: socialHref,
   color: z
     .string()
     .regex(/^#[0-9a-f]{6}$/i)

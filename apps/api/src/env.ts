@@ -17,6 +17,8 @@ const envSchema = z.object({
   SUPABASE_URL: z.string().url(),
   SUPABASE_ANON_KEY: z.string().min(20),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
+  /** Dedicated secret for resume-key and IP hashes. Generate with `openssl rand -hex 32`. */
+  API_HMAC_SECRET: z.string().min(32).optional(),
   CLIENT_ORIGIN: originListSchema.default('http://localhost:3000'),
   ADMIN_ORIGIN: originListSchema.default('http://localhost:3001'),
   TELEGRAM_BOT_TOKEN: z.string().min(20).optional(),

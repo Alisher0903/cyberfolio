@@ -4,9 +4,34 @@ import {
   experienceSchema,
   projectSchema,
   skillCategorySchema,
+  socialLinkSchema,
 } from './schemas';
 
 describe('API input schemas', () => {
+  it('only accepts http(s) project links', () => {
+    const base = { slug: 'demo', title: 'Demo' };
+    expect(projectSchema.safeParse({ ...base, live_url: 'https://example.com' }).success).toBe(
+      true,
+    );
+    expect(projectSchema.safeParse({ ...base, live_url: '' }).success).toBe(true);
+    expect(projectSchema.safeParse({ ...base, live_url: 'javascript:alert(1)' }).success).toBe(
+      false,
+    );
+    expect(projectSchema.safeParse({ ...base, github_url: 'data:text/html,x' }).success).toBe(
+      false,
+    );
+  });
+
+  it('accepts web, mail and phone social links but not script URLs', () => {
+    const base = { label: 'Link' };
+    for (const href of ['https://github.com/x', 'mailto:a@example.com', 'tel:+998900000000']) {
+      expect(socialLinkSchema.safeParse({ ...base, href }).success).toBe(true);
+    }
+    expect(socialLinkSchema.safeParse({ ...base, href: 'javascript:alert(1)' }).success).toBe(
+      false,
+    );
+  });
+
   it('rejects invalid project slugs', () => {
     const result = projectSchema.safeParse({ slug: 'Bad Slug', title: 'Project' });
     expect(result.success).toBe(false);

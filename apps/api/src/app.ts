@@ -2,7 +2,6 @@ import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { secureHeaders } from 'hono/secure-headers';
 import { bodyLimit } from 'hono/body-limit';
-import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createServiceSupabaseClient } from './database.js';
 import { getEnv } from './env.js';
 import { requireAdmin } from './auth.js';
@@ -21,6 +20,14 @@ import {
   resumeDeleteSchema,
 } from './schemas.js';
 import { sendTelegramContactNotification } from './telegram.js';
+import {
+  clientIp,
+  hashSecrets,
+  ipHash,
+  resumeKeyHash,
+  resumeUpdateToken,
+  tokensMatch,
+} from './hashing.js';
 
 type Variables = { adminUserId: string };
 export const app = new Hono<{ Variables: Variables }>().basePath('/api/v1');
@@ -60,36 +67,65 @@ const db = () => {
   return createServiceSupabaseClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 };
 
-const resumeKeyHash = (key: string) =>
-  createHmac('sha256', getEnv().SUPABASE_SERVICE_ROLE_KEY)
-    .update(key.normalize('NFKC'))
-    .digest('hex');
+type ResumeRow = { id: string; key_hash: string };
 
-const resumeUpdateToken = (id: string, keyHash: string) =>
-  createHmac('sha256', getEnv().SUPABASE_SERVICE_ROLE_KEY)
-    .update(`resume-update:${id}:${keyHash}`)
-    .digest('hex');
+/**
+ * Finds a cloud resume by its recovery key. Rows hashed with the legacy secret are
+ * re-keyed to the current secret on first access, so rotating secrets loses nothing.
+ */
+async function findResume(key: string): Promise<{
+  row: ResumeRow | null;
+  keyHash: string;
+  error: boolean;
+}> {
+  const { current, legacy } = hashSecrets();
+  const client = db();
+  const keyHash = resumeKeyHash(current, key);
+  const found = await client
+    .from('cloud_resumes')
+    .select('id,key_hash')
+    .eq('key_hash', keyHash)
+    .maybeSingle();
+  if (found.error) return { row: null, keyHash, error: true };
+  if (found.data || !legacy) return { row: found.data, keyHash, error: false };
 
-const tokensMatch = (actual: string | undefined, expected: string) => {
-  if (!actual || actual.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(actual), Buffer.from(expected));
-};
+  const legacyFound = await client
+    .from('cloud_resumes')
+    .select('id,key_hash')
+    .eq('key_hash', resumeKeyHash(legacy, key))
+    .maybeSingle();
+  if (legacyFound.error) return { row: null, keyHash, error: true };
+  if (!legacyFound.data) return { row: null, keyHash, error: false };
+
+  const { error } = await client
+    .from('cloud_resumes')
+    .update({ key_hash: keyHash })
+    .eq('id', legacyFound.data.id);
+  if (error) return { row: null, keyHash, error: true };
+  return { row: { ...legacyFound.data, key_hash: keyHash }, keyHash, error: false };
+}
+
+const updateTokenFor = (id: string, keyHash: string) =>
+  resumeUpdateToken(hashSecrets().current, id, keyHash);
 
 async function checkResumeRateLimit(context: Context<{ Variables: Variables }>) {
-  const forwardedFor = context.req.header('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
-  const ipHash = createHash('sha256').update(`resume:${forwardedFor}`).digest('hex');
+  const ipKey = ipHash(
+    hashSecrets().current,
+    'resume',
+    clientIp(context.req.header('x-forwarded-for')),
+  );
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const client = db();
   const { count, error } = await client
     .from('resume_access_attempts')
     .select('id', { count: 'exact', head: true })
-    .eq('ip_hash', ipHash)
+    .eq('ip_hash', ipKey)
     .gte('created_at', oneHourAgo);
   if (error) return { allowed: false, status: 500 as const };
   if ((count ?? 0) >= 30) return { allowed: false, status: 429 as const };
   const { error: writeError } = await client
     .from('resume_access_attempts')
-    .insert({ ip_hash: ipHash });
+    .insert({ ip_hash: ipKey });
   return { allowed: !writeError, status: writeError ? (500 as const) : (200 as const) };
 }
 
@@ -153,13 +189,16 @@ app.post('/contact', async (context) => {
     return context.json({ error: 'Invalid message', issues: body.error.issues }, 400);
   if (body.data.website) return context.json({ accepted: true }, 202);
 
-  const forwardedFor = context.req.header('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
-  const ipHash = createHash('sha256').update(forwardedFor).digest('hex');
+  const ipKey = ipHash(
+    hashSecrets().current,
+    'contact',
+    clientIp(context.req.header('x-forwarded-for')),
+  );
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const { count, error: rateReadError } = await db()
     .from('contact_rate_limits')
     .select('id', { count: 'exact', head: true })
-    .eq('ip_hash', ipHash)
+    .eq('ip_hash', ipKey)
     .gte('created_at', oneHourAgo);
   if (rateReadError) return context.json({ error: 'Could not verify request limit' }, 500);
   if ((count ?? 0) >= 5) return context.json({ error: 'Too many messages. Try again later.' }, 429);
@@ -170,7 +209,7 @@ app.post('/contact', async (context) => {
     client
       .from('contact_messages')
       .insert({ ...message, user_agent: context.req.header('User-Agent') ?? null }),
-    client.from('contact_rate_limits').insert({ ip_hash: ipHash }),
+    client.from('contact_rate_limits').insert({ ip_hash: ipKey }),
   ]);
 
   if (error || rateWriteError) return context.json({ error: 'Could not save message' }, 500);
@@ -195,16 +234,11 @@ app.post('/resumes/save', async (context) => {
   if (!body.success)
     return context.json({ error: 'Invalid resume', issues: body.error.issues }, 400);
   const client = db();
-  const keyHash = resumeKeyHash(body.data.key);
-  const { data: existing, error: readError } = await client
-    .from('cloud_resumes')
-    .select('id')
-    .eq('key_hash', keyHash)
-    .maybeSingle();
+  const { row: existing, keyHash, error: readError } = await findResume(body.data.key);
   if (readError) return context.json({ error: 'Could not save resume' }, 500);
 
   if (existing) {
-    const expectedToken = resumeUpdateToken(existing.id, keyHash);
+    const expectedToken = updateTokenFor(existing.id, keyHash);
     if (!tokensMatch(body.data.updateToken, expectedToken)) {
       return context.json(
         { error: 'This recovery key is already in use. Load the resume first to update it.' },
@@ -237,7 +271,7 @@ app.post('/resumes/save', async (context) => {
     .select('id,name,title,created_at,updated_at')
     .single();
   if (error) return context.json({ error: 'Could not save resume' }, 500);
-  return context.json({ ...data, updateToken: resumeUpdateToken(data.id, keyHash) }, 201);
+  return context.json({ ...data, updateToken: updateTokenFor(data.id, keyHash) }, 201);
 });
 
 app.post('/resumes/load', async (context) => {
@@ -254,17 +288,16 @@ app.post('/resumes/load', async (context) => {
     );
   const body = resumeKeySchema.safeParse(await context.req.json().catch(() => null));
   if (!body.success) return context.json({ error: 'Invalid recovery key' }, 400);
+  const { row, keyHash, error: findError } = await findResume(body.data.key);
+  if (findError) return context.json({ error: 'Could not load resume' }, 500);
+  if (!row) return context.json({ error: 'Resume not found' }, 404);
   const { data, error } = await db()
     .from('cloud_resumes')
     .select('id,data,updated_at')
-    .eq('key_hash', resumeKeyHash(body.data.key))
-    .maybeSingle();
+    .eq('id', row.id)
+    .single();
   if (error) return context.json({ error: 'Could not load resume' }, 500);
-  if (!data) return context.json({ error: 'Resume not found' }, 404);
-  return context.json({
-    ...data,
-    updateToken: resumeUpdateToken(data.id, resumeKeyHash(body.data.key)),
-  });
+  return context.json({ ...data, updateToken: updateTokenFor(row.id, keyHash) });
 });
 
 app.delete('/resumes', async (context) => {
@@ -283,15 +316,10 @@ app.delete('/resumes', async (context) => {
   if (!body.success)
     return context.json({ error: 'Load the resume before deleting its cloud copy' }, 409);
   const client = db();
-  const keyHash = resumeKeyHash(body.data.key);
-  const { data: existing, error: readError } = await client
-    .from('cloud_resumes')
-    .select('id')
-    .eq('key_hash', keyHash)
-    .maybeSingle();
+  const { row: existing, keyHash, error: readError } = await findResume(body.data.key);
   if (readError) return context.json({ error: 'Could not delete resume' }, 500);
   if (!existing) return context.json({ error: 'Resume not found' }, 404);
-  if (!tokensMatch(body.data.updateToken, resumeUpdateToken(existing.id, keyHash))) {
+  if (!tokensMatch(body.data.updateToken, updateTokenFor(existing.id, keyHash))) {
     return context.json({ error: 'Load the resume before deleting its cloud copy' }, 409);
   }
   const { error } = await client.from('cloud_resumes').delete().eq('id', existing.id);
