@@ -1,10 +1,12 @@
 export const siteConfig = {
   name: 'Alisher Sodiqov',
   siteName: 'Alisher Sodiqov Portfolio',
-  title: 'Alisher Sodiqov | Frontend Developer',
+  jobTitle: 'Frontend Engineer & Junior Penetration Tester',
+  title: 'Alisher Sodiqov | Frontend Engineer & Junior Penetration Tester',
   description:
-    'Frontend Developer with 2+ years of experience building fast, scalable and accessible web applications with React, Next.js and TypeScript.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://alisherdev.uz',
+    'Frontend engineer building React, Next.js and TypeScript web apps, and junior penetration tester with documented hands-on labs in web, network and infrastructure security. Based in Tashkent.',
+  // Must match the domain Vercel serves as primary (apex currently redirects to www).
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.alisherdev.uz').replace(/\/$/, ''),
   locale: 'en_US',
   email: 'info@alisherdev.uz',
   phone: '+998 (90) 880-03-13',

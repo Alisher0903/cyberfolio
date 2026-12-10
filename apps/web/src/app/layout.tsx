@@ -8,6 +8,7 @@ import ToTopButton from '@/components/layout/ToTopButton';
 import { I18nProvider } from '@/lib/i18n/I18nProvider';
 import { getRequestLocale } from '@/lib/i18n/server';
 import SectionNavigation from '@/components/layout/SectionNavigation';
+import { siteConfig } from '@/config/site';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -18,42 +19,37 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   return {
-    metadataBase: new URL('https://alisherdev.uz'),
+    metadataBase: new URL(siteConfig.url),
     title: {
-      default: 'Alisher Sodiqov | Frontend Developer',
-      template: '%s | Alisher Sodiqov',
+      default: siteConfig.title,
+      template: `%s | ${siteConfig.name}`,
     },
-    description:
-      'Frontend Developer with 2+ years of experience in building high-performance, scalable, and user-friendly web applications. React, TypeScript, Tailwind CSS specialist.',
+    description: siteConfig.description,
     keywords: [
-      'frontend developer',
+      'frontend engineer',
+      'penetration tester',
+      'web application security',
       'React',
-      'TypeScript',
       'Next.js',
-      'Tailwind CSS',
-      'web development',
-      'UI/UX',
+      'TypeScript',
+      'OWASP Top 10',
       'Tashkent',
       'Uzbekistan',
     ],
-    authors: [{ name: 'Alisher Sodiqov', url: 'https://alisherdev.uz' }],
-    creator: 'Alisher Sodiqov',
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    creator: siteConfig.name,
     openGraph: {
       type: 'website',
       locale: LOCALE_META[locale].ogLocale,
-      url: 'https://alisherdev.uz',
-      siteName: 'Alisher Sodiqov Portfolio',
-      title: 'Alisher Sodiqov | Frontend Developer',
-      description: 'Building high-performance, scalable web applications.',
-      images: [
-        { url: '/og-image.png', width: 1200, height: 630, alt: 'Alisher Sodiqov Portfolio' },
-      ],
+      url: siteConfig.url,
+      siteName: siteConfig.siteName,
+      title: siteConfig.title,
+      description: siteConfig.description,
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Alisher Sodiqov | Frontend Developer',
-      description: 'Building high-performance, scalable web applications.',
-      images: ['/og-image.png'],
+      title: siteConfig.title,
+      description: siteConfig.description,
       creator: '@ascyber777',
     },
     robots: {
@@ -67,7 +63,10 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     icons: {
-      icon: [{ url: '/favicon.ico' }, { url: '/icon.svg', type: 'image/svg+xml' }],
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+      ],
       apple: '/apple-touch-icon.png',
     },
   };
@@ -86,21 +85,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
-              name: 'Alisher Sodiqov',
-              url: 'https://alisherdev.uz',
-              jobTitle: 'Frontend Developer',
+              name: siteConfig.name,
+              url: siteConfig.url,
+              jobTitle: siteConfig.jobTitle,
+              knowsAbout: [
+                'Frontend development',
+                'React',
+                'Next.js',
+                'TypeScript',
+                'Web application security',
+                'Penetration testing',
+              ],
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Tashkent',
                 addressCountry: 'UZ',
               },
-              sameAs: [
-                'https://github.com/Alisher0903',
-                'https://www.linkedin.com/in/alisher-sodiqov-491183310',
-                'https://x.com/ascyber777',
-              ],
-              email: 'info@alisherdev.uz',
-              telephone: '+998 (90) 880-03-13',
+              sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.twitter],
+              email: siteConfig.email,
             }),
           }}
         />

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
@@ -8,10 +9,14 @@ import SecurityLibrary from '@/components/sections/SecurityLibrary';
 import { PortfolioDataProvider } from '@/features/portfolio/PortfolioDataProvider';
 import HomeReady from '@/components/layout/HomeReady';
 import Services from '@/components/sections/Services';
+import { getPortfolioData } from '@/features/portfolio/portfolio-api';
 
-export default function Home() {
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+export default async function Home() {
+  const initialData = await getPortfolioData();
   return (
-    <PortfolioDataProvider>
+    <PortfolioDataProvider initialData={initialData}>
       <Navbar />
       <HomeReady />
       <main id="main-content" tabIndex={-1}>

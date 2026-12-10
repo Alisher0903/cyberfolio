@@ -6,100 +6,19 @@ import {
   localizeProject,
   localizeSettings,
   localizeSocial,
-  type TranslationStore,
 } from '@alisherdev/shared';
-import type { Project } from '@/types/project';
 import { useI18n } from '@/lib/i18n/I18nProvider';
-import { getProjectImageUrl } from './project-image';
+import {
+  emptyPortfolioData,
+  mapPortfolio,
+  type ApiPortfolio,
+  type PortfolioData,
+} from './portfolio-data';
 
-interface ExperienceItem {
-  id?: string;
-  role: string;
-  company: string;
-  period: string;
-  description: string;
-  tags: readonly string[];
-}
-
-export interface SocialItem {
-  id?: string;
-  label: string;
-  handle: string;
-  href: string;
-  color: string;
-}
-
-interface PortfolioData {
-  projects: Project[];
-  experience: ExperienceItem[];
-  skills: Record<string, readonly string[]>;
-  socials: SocialItem[];
-  settings: Record<string, Record<string, unknown>>;
-  translations: TranslationStore | null;
-  isRemote: boolean;
-}
-
-interface ApiProject {
-  id: string;
-  slug: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tech: string[];
-  color: string;
-  accent_color: string;
-  category: string;
-  year: string;
-  live_url: string;
-  github_url: string;
-  metrics: Array<{ label: string; value: string }>;
-  featured: boolean;
-  cover_image_path?: string | null;
-}
-
-interface ApiPortfolio {
-  projects: ApiProject[];
-  experiences: ExperienceItem[];
-  skills: Array<{ name: string; skills: string[] }>;
-  socials: SocialItem[];
-  settings: Record<string, Record<string, unknown>>;
-  translations?: TranslationStore | null;
-}
-
-const fallbackSocials: SocialItem[] = [
-  {
-    label: 'GitHub',
-    handle: '@Alisher0903',
-    href: 'https://github.com/Alisher0903',
-    color: '#E8F4FD',
-  },
-  {
-    label: 'LinkedIn',
-    handle: 'in/alisher-sodiqov',
-    href: 'https://www.linkedin.com/in/alisher-sodiqov',
-    color: '#0A66C2',
-  },
-  { label: 'Twitter', handle: '@ascyber777', href: 'https://x.com/ascyber777', color: '#1DA1F2' },
-  {
-    label: 'Email',
-    handle: 'info@alisherdev.uz',
-    href: 'mailto:info@alisherdev.uz',
-    color: '#00FF87',
-  },
-];
-
-const initialData: PortfolioData = {
-  projects: [],
-  experience: [],
-  skills: {},
-  socials: fallbackSocials,
-  settings: {},
-  translations: null,
-  isRemote: false,
-};
+export type { SocialItem } from './portfolio-data';
 
 const PortfolioContext = createContext<PortfolioData & { loading: boolean }>({
-  ...initialData,
+  ...emptyPortfolioData,
   loading: true,
 });
 
@@ -130,12 +49,21 @@ function localizeData(
   };
 }
 
-export function PortfolioDataProvider({ children }: { children: React.ReactNode }) {
+export function PortfolioDataProvider({
+  children,
+  initialData = null,
+}: {
+  children: React.ReactNode;
+  /** Server-fetched content, so the first HTML already contains projects and experience. */
+  initialData?: PortfolioData | null;
+}) {
   const { locale } = useI18n();
-  const [data, setData] = useState<PortfolioData>(initialData);
-  const [loading, setLoading] = useState(true);
+  const hasServerData = initialData !== null;
+  const [data, setData] = useState<PortfolioData>(initialData ?? emptyPortfolioData);
+  const [loading, setLoading] = useState(!hasServerData);
 
   useEffect(() => {
+    if (hasServerData) return;
     try {
       const cached = window.localStorage.getItem('portfolio:last-known-good');
       if (cached) {
@@ -152,9 +80,11 @@ export function PortfolioDataProvider({ children }: { children: React.ReactNode 
     } catch {
       // Ignore invalid or unavailable browser storage.
     }
-  }, []);
+  }, [hasServerData]);
 
   useEffect(() => {
+    // Server already rendered fresh content; only fall back to a client fetch when it could not.
+    if (hasServerData) return;
     const controller = new AbortController();
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
     if (!apiUrl) {
@@ -168,35 +98,7 @@ export function PortfolioDataProvider({ children }: { children: React.ReactNode 
         return response.json() as Promise<ApiPortfolio>;
       })
       .then((remote) => {
-        const projects: Project[] = remote.projects.map((project, index) => ({
-          id: index + 1,
-          slug: project.slug,
-          title: project.title,
-          subtitle: project.subtitle,
-          description: project.description,
-          tech: project.tech,
-          color: project.color,
-          accentColor: project.accent_color,
-          category: project.category,
-          year: project.year,
-          link: project.live_url,
-          github: project.github_url,
-          metrics: project.metrics,
-          featured: project.featured,
-          coverImage: getProjectImageUrl(project.cover_image_path),
-        }));
-        const skills = Object.fromEntries(
-          remote.skills.map((category) => [category.name, category.skills]),
-        );
-        const nextData: PortfolioData = {
-          projects,
-          experience: remote.experiences,
-          skills,
-          socials: remote.socials.length ? remote.socials : fallbackSocials,
-          settings: remote.settings ?? {},
-          translations: remote.translations ?? null,
-          isRemote: true,
-        };
+        const nextData = mapPortfolio(remote);
         if (controller.signal.aborted) return;
         setData(nextData);
         try {
@@ -213,7 +115,7 @@ export function PortfolioDataProvider({ children }: { children: React.ReactNode 
       });
 
     return () => controller.abort();
-  }, []);
+  }, [hasServerData]);
 
   const value = useMemo(
     () => ({ ...localizeData(data, locale), loading }),

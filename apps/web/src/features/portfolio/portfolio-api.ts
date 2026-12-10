@@ -10,6 +10,7 @@ import {
 import type { Project } from '@/types/project';
 import type { ProjectDetail } from '@/types/project-detail';
 import { getProjectImageUrl } from './project-image';
+import { mapPortfolio, type ApiPortfolio, type PortfolioData } from './portfolio-data';
 
 interface ApiProject {
   id: string;
@@ -64,6 +65,26 @@ function mapProject(project: ApiProject, id: number, locale: Locale): Project {
     | TranslationEntry<ProjectTranslation>
     | undefined;
   return localizeProject(base, entry, locale);
+}
+
+/**
+ * Fetches the home page content on the server so crawlers, link previews and
+ * no-JS readers get projects and experience in the initial HTML.
+ * Returns null when the API is unavailable; the client then retries.
+ */
+export async function getPortfolioData(): Promise<PortfolioData | null> {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!apiUrl) return null;
+  try {
+    const response = await fetch(`${apiUrl}/portfolio`, {
+      next: { revalidate: 60 },
+      signal: globalThis.AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return null;
+    return mapPortfolio((await response.json()) as ApiPortfolio);
+  } catch {
+    return null;
+  }
 }
 
 export async function getPortfolioProjects(locale: Locale): Promise<Project[]> {

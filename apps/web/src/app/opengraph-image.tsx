@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Alisher Sodiqov — Frontend Developer';
+export const alt = 'Alisher Sodiqov — Frontend Engineer & Junior Penetration Tester';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -20,13 +20,18 @@ export default function OpenGraphImage() {
       }}
     >
       <div style={{ display: 'flex', color: '#00FF87', fontSize: 28, marginBottom: 28 }}>
-        @alisher_sodiqov
+        Alisher Sodiqov · alisherdev.uz
       </div>
       <div style={{ display: 'flex', fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>
-        Frontend Developer
+        Frontend Engineer
+      </div>
+      <div
+        style={{ display: 'flex', fontSize: 52, fontWeight: 700, color: '#00FF87', marginTop: 8 }}
+      >
+        &amp; Junior Penetration Tester
       </div>
       <div style={{ display: 'flex', color: '#7FA8C4', fontSize: 32, marginTop: 24 }}>
-        React · Next.js · TypeScript · Accessible Web
+        React · Next.js · TypeScript · Web Security
       </div>
       <div
         style={{

@@ -1,6 +1,6 @@
 /* TEAM */
 Developer: Alisher Sodiqov
-Site: https://alisherdev.uz
+Site: https://www.alisherdev.uz
 Contact: info@alisherdev.uz
 Location: Tashkent, Uzbekistan
 
@@ -10,4 +10,4 @@ Backend: Node.js, Hono, Supabase
 Hosting: Vercel
 
 /* SECURITY */
-Security contact: https://alisherdev.uz/.well-known/security.txt
+Security contact: https://www.alisherdev.uz/.well-known/security.txt
