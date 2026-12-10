@@ -17,3 +17,6 @@ supabase/.temp/
 *.swp
 *.swo
 *~
+
+# Local review notes (not for the public repo)
+freebuf_weview.md
